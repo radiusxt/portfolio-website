@@ -100,15 +100,17 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
               </Heading>
             </Column>
             <Column flex="1" textVariant="body-default-s">
-              <ProgressBar
-                value={item.progress}
-                labelPosition="right"
-                barBackground="accent-strong"
-                aria-label={`${item.title}`}
-                aria-valuenow={item.progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              />
+              <Heading variant="body-default-s">
+                <ProgressBar
+                  value={item.progress}
+                  labelPosition="right"
+                  barBackground="accent-strong"
+                  aria-label={`${item.title}`}
+                  aria-valuenow={item.progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                />
+              </Heading>
             </Column>
           </Row>
         )}
@@ -124,7 +126,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
             <Row fill horizontal="center">
               <Card
                 direction="row"
-                width="xs"
+                width="s"
                 border="neutral-alpha-medium"
                 radius="xl"
                 marginX="104"
@@ -151,8 +153,10 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
               url={gallery}
               favicon={false}
               description={false}
-              width="xs"
+              width="s"
+              size="l"
               border="neutral-alpha-medium"
+              radius="xl"
               s={{
                 direction: "column",
                 style: { width: "60vw", textAlign: "center" }

@@ -1,35 +1,24 @@
-# dependencies
+# API Keys
+.env*
+
+# Build Dependencies
 /node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
+# Logs
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# env files
-.env.local
+# Next.js
+/.next/
+/out/
 
-# vercel
-.vercel
-
-# typescript
+# Typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.DS_Store
