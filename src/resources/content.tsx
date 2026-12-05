@@ -123,6 +123,10 @@ export const about: About = {
             icon: "javascript",
           },
           {
+            name: "Lua",
+            icon: "lua",
+          },
+          {
             name: "Python",
             icon: "python",
           },
@@ -184,7 +188,7 @@ export const about: About = {
       },
       {
         title: "Frameworks",
-        description: "Accelerating development to build responsive backends and creative interfaces.",
+        description: "Accelerating development to build responsive infrastructure and creative interfaces.",
         skills: [
           {
             name: "Ember.js",
