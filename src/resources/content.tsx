@@ -64,7 +64,7 @@ export const about: About = {
   
     Same instinct, different channels.
 
-    I'm drawn to solving hard problems worth the effort and dedication it takes to crack. I create my best work with people who care about detail as much as the bigger picture.
+    I'm drawn to solving hard problems worth the effort and dedication it takes to crack. I create my best work with people who care about the finer detail as much as the bigger picture.
     
     Working on something interesting? Let's talk.
   `,
@@ -188,7 +188,7 @@ export const about: About = {
       },
       {
         title: "Frameworks",
-        description: "Accelerating development to build responsive infrastructure and creative interfaces.",
+        description: "Accelerating development to build robust infrastructure and creative interfaces.",
         skills: [
           {
             name: "Ember.js",

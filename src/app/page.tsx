@@ -39,7 +39,6 @@ export default function Home() {
         top="18vh"
         horizontal="center"
         align="center"
-        wrap
       >
         {String(home.headline).split(". ").map((phrase, index) =>
           <RevealFx
@@ -48,7 +47,6 @@ export default function Home() {
             fillWidth
             horizontal="center"
             delay={0.6 * index}
-            style={{ paddingBottom: index === 1 ? "8vh" : "0" }}
           >
             <Heading
               variant="display-default-xl"
@@ -58,7 +56,13 @@ export default function Home() {
             </Heading>
           </RevealFx>
         )}
-        <RevealFx translateY="16" fillWidth horizontal="center" delay={1.2}>
+        <RevealFx
+          translateY="16"
+          fillWidth
+          horizontal="center"
+          delay={1.2}
+          style={{ paddingTop: "8vh" }}
+        >
           <Row center gap="8" s={{ direction: "column" }}>
             <Heading as="h2" variant="heading-default-xl" style={{ letterSpacing: "0.3px" }}>
               {home.subline}
