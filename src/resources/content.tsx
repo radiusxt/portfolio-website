@@ -111,18 +111,6 @@ export const about: About = {
         description: "Designing and building scalable full-stack applications with AI/ML integrations",
         skills: [
           {
-            name: "Python",
-            icon: "python",
-          },
-          {
-            name: "TypeScript",
-            icon: "typescript",
-          },
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
             name: "Bash",
             icon: "bash",
           },
@@ -131,8 +119,24 @@ export const about: About = {
             icon: "c",
           },
           {
+            name: "JavaScript",
+            icon: "javascript",
+          },
+          {
+            name: "Python",
+            icon: "python",
+          },
+          {
+            name: "Rust",
+            icon: "rust",
+          },
+          {
             name: "SQL",
             icon: "database",
+          },
+          {
+            name: "TypeScript",
+            icon: "typescript",
           },
         ],
       },
@@ -145,22 +149,6 @@ export const about: About = {
             icon: "aws",
           },
           {
-            name: "Docker",
-            icon: "docker",
-          },
-          {
-            name: "Terraform",
-            icon: "terraform",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
-          {
-            name: "Jupyter",
-            icon: "jupyter",
-          },
-          {
             name: "Claude",
             icon: "claude",
           },
@@ -169,8 +157,24 @@ export const about: About = {
             icon: "cursor",
           },
           {
+            name: "Docker",
+            icon: "docker",
+          },
+          {
             name: "Git",
             icon: "git",
+          },
+          {
+            name: "Jupyter",
+            icon: "jupyter",
+          },
+          {
+            name: "Supabase",
+            icon: "supabase",
+          },
+          {
+            name: "Terraform",
+            icon: "terraform",
           },
           {
             name: "Vercel",
@@ -183,8 +187,12 @@ export const about: About = {
         description: "Accelerating development to build responsive backends and creative interfaces.",
         skills: [
           {
-            name: "PyTorch",
-            icon: "pytorch",
+            name: "Ember.js",
+            icon: "ember",
+          },
+          {
+            name: "Flask",
+            icon: "flask",
           },
           {
             name: "Hugging Face",
@@ -195,6 +203,18 @@ export const about: About = {
             icon: "nextjs",
           },
           {
+            name: "PostgreSQL",
+            icon: "postgresql",
+          },
+          {
+            name: "Pytest",
+            icon: "pytest",
+          },
+          {
+            name: "PyTorch",
+            icon: "pytorch",
+          },
+          {
             name: "React",
             icon: "react",
           },
@@ -203,12 +223,8 @@ export const about: About = {
             icon: "react",
           },
           {
-            name: "PostgreSQL",
-            icon: "postgresql",
-          },
-          {
-            name: "Flask",
-            icon: "flask",
+            name: "Vitest",
+            icon: "vitest",
           },
         ],
       },
