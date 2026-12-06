@@ -60,7 +60,7 @@ export const about: About = {
   greetings: ["Hi,", "你好,"],
   kicker: "👋 I'm Nathaniel",
   intro: `\
-    I'm a full-stack software engineer who spends weekdays building and weekends trying to freeze 300km/h in a single frame. Half my brain lives in software development while the other half is trackside with a camera, chasing shots most people see as a blur.
+    I'm a full-stack software engineer who spends weekdays building software and weekends trying to freeze 300km/h in a single frame. Half my brain lives in software development while the other half is trackside with a camera, chasing shots most people see as a blur.
   
     Same instinct, different channels.
 
