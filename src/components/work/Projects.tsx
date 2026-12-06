@@ -76,6 +76,7 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
       if (cards.length > visible) {
         const slots = gsap.utils.toArray<HTMLElement>("[data-stack-slot]");
         const pushStart = (visible - 1) * step;
+        
         tl.to(slots, { y: -(cards.length - visible) * 72, duration: 1 - pushStart }, pushStart);
       }
 

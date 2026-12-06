@@ -6,7 +6,7 @@ export { Header } from "@/components/Header";
 export { HeadingLink } from "@/components/HeadingLink";
 export { Headline } from "@/components/Headline";
 export { Loading } from "@/components/Loading";
-export { CustomMDX } from "@/components/mdx";
+export { MDX } from "@/components/mdx";
 export { NavigationProvider, useNavigation } from "@/components/Navigation";
 export { ProjectCard } from "@/components/ProjectCard";
 export { Providers } from "@/components/Providers";

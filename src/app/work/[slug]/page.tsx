@@ -13,7 +13,7 @@ import {
   Tag
 } from "@once-ui-system/core";
 import { about, baseURL, person, work } from "@/resources";
-import { CustomMDX, Loading, Reveal } from "@/components";
+import { Loading, MDX, Reveal } from "@/components";
 import { formatDate, getPosts } from "@/utils";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -139,7 +139,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       </RevealFx>
       <Reveal>
         <Column as="article" fill maxWidth="s" gap="xs" paddingBottom="48">
-          <CustomMDX source={post.content} />
+          <MDX source={post.content} />
         </Column>
       </Reveal>
     </Column>

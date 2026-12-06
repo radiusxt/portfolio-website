@@ -57,7 +57,7 @@ src/
       og/                 Open Graph image generate / fetch / proxy
     robots.ts, sitemap.ts
   components/             Shared components (+ about/, gallery/, work/ section folders)
-    mdx.tsx               CustomMDX: maps MDX elements to Once UI components
+    mdx.tsx               MDX: maps MDX elements to Once UI components
   resources/
     content.tsx           All site copy and data (person, social, home, about, work, gallery)
     once-ui.config.ts     baseURL, enabled routes, protectedRoutes, fonts, theme/style, schema

@@ -48,16 +48,16 @@ export function Headline() {
     const lettersOf = (el: Element) => el.querySelectorAll("[data-char]");
 
     const ctx = gsap.context(() => {
-        const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
-        const intro = gsap.timeline({ delay: 1 });
+      const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
+      const intro = gsap.timeline({ delay: 1 });
 
-        gsap.set(lettersOf(root), { yPercent: 100 });
-        gsap.set(root, { visibility: "visible" });
+      gsap.set(lettersOf(root), { yPercent: 100 });
+      gsap.set(root, { visibility: "visible" });
 
-        lines.forEach((line, i) => {
-          intro.to(lettersOf(line), rise, i === 0 ? 0 : "-=0.5");
-        });
-      }, root);
+      lines.forEach((line, i) => {
+        intro.to(lettersOf(line), rise, i === 0 ? 0 : "-=0.5");
+      });
+    }, root);
 
     return () => ctx?.revert();
   }, []);

@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "biome-write": "biome format --write .",
-    "lint": "biome lint ."
+    "biome-write": "biome format --write src",
+    "lint": "biome lint src"
   },
   "allowScripts": {
     "@biomejs/biome": true,

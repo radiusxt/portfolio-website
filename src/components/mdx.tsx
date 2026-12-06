@@ -226,9 +226,9 @@ const components = {
   SmartLink,
 };
 
-type CustomMDXProps = MDXRemoteProps & { components?: typeof components; };
+type MDXProps = MDXRemoteProps & { components?: typeof components; };
 
-export function CustomMDX(props: CustomMDXProps) {
+export function MDX(props: MDXProps) {
   return (
     <MDXRemote
       {...props}
