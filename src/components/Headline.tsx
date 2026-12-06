@@ -8,37 +8,29 @@ import styles from "./Headline.module.scss";
 
 const segmenter = new Intl.Segmenter();
 
-/* Splits text into words of letters, keeping emoji and accented letters whole */
+/* Splits text into words of letters */
 function Letters({ text }: { text: string }) {
-  // Keys are each word's and letter's position in the text: unique and stable for static copy
   return Array.from(text.matchAll(/\S+/g), ({ 0: word, index: start }) =>
     <Fragment key={start}>
       {start > 0 && " "}
-      <Heading
-        as="span"
-        className={styles.word}
-        variant="display-default-xl"
-        aria-hidden
-        style={{ lineHeight: "1.3", letterSpacing: "-1.2px" }}
-      >
-        {Array.from(segmenter.segment(word), ({ segment, index }) => (
+      <Heading as="span" className={styles.word} aria-hidden>
+        {Array.from(segmenter.segment(word), ({ segment, index }) =>
           <Heading
             key={index}
-            as="span"
-            variant="display-default-xl"
             className={styles.char}
-            style={{ lineHeight: "1.3", letterSpacing: "-1.2px" }}
+            variant="display-default-xl"
             data-char
+            style={{ lineHeight: "1.3", letterSpacing: "-1px" }}
           >
             {segment}
           </Heading>
-        ))}
+        )}
       </Heading>
     </Fragment>
   );
 }
 
-/* Home headline, rising in one letter and one line at a time */
+/* Headline Element on Home Page */
 export function Headline() {
   const rootRef = useRef<HTMLDivElement>(null);
   const phrases = String(home.headline).split(". ");
@@ -56,30 +48,30 @@ export function Headline() {
     const lettersOf = (el: Element) => el.querySelectorAll("[data-char]");
 
     const ctx = gsap.context(() => {
-      const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
+        const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
+        const intro = gsap.timeline({ delay: 1 });
 
-      gsap.set(lettersOf(root), { yPercent: 120 });
-      gsap.set(root, { visibility: "visible" });
+        gsap.set(lettersOf(root), { yPercent: 100 });
+        gsap.set(root, { visibility: "visible" });
 
-      // Each line starts 0.3s before the previous one finishes
-      const intro = gsap.timeline({ delay: 0.3 });
-      lines.forEach((line, i) => {
-        intro.to(lettersOf(line), rise, i === 0 ? 0 : "-=0.25");
-      });
-    }, root);
+        lines.forEach((line, i) => {
+          intro.to(lettersOf(line), rise, i === 0 ? 0 : "-=0.5");
+        });
+      }, root);
 
-    return () => ctx.revert();
+    return () => ctx?.revert();
   }, []);
 
   return (
-    <Column ref={rootRef} fillWidth horizontal="center" className={styles.pending}>
+    <Column className={styles.pending} ref={rootRef} fillWidth horizontal="center">
       {phrases.map((phrase, index) =>
         <Heading
+          as="h1"
           key={phrase}
           variant="display-default-xl"
-          aria-label={`${phrase}${index === 0 ? "." : ""}`}
           data-line
-          style={{ lineHeight: "1.3", letterSpacing: "-1.2px" }}
+          aria-label={`${phrase}${index === 0 ? "." : ""}`}
+          style={{ lineHeight: "1.3", letterSpacing: "-1px" }}
         >
           <Letters text={`${phrase}${index === 0 ? "." : ""}`} />
         </Heading>

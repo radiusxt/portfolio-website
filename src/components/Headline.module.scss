@@ -1,16 +1,14 @@
-// Hidden until GSAP has positioned the letters, so they never flash before rising
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
 .pending {
   visibility: hidden;
 }
 
-// Clips letters below the line box so they appear to rise from nowhere
 .word {
   display: inline-block;
   white-space: nowrap;
   clip-path: inset(-0.2em -0.2em 0 -0.2em);
-}
-
-.char {
-  display: inline-block;
-  will-change: transform;
 }

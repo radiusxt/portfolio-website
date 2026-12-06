@@ -45,7 +45,7 @@ export default function Home() {
           translateY="16"
           fillWidth
           horizontal="center"
-          delay={2}
+          delay={2.4}
           style={{ paddingTop: "8vh" }}
         >
           <Row center gap="8" s={{ direction: "column" }}>
@@ -54,11 +54,10 @@ export default function Home() {
             </Heading>
             <Heading as="h2">
               <TypeFx
+                words={home.roles}
                 variant="heading-default-xl"
                 speed={50}
-                hold={3000}
-                delay={0.4}
-                words={home.roles}
+                hold={5000}
                 style={{ lineHeight: "1.8", letterSpacing: "0.3px" }}
               />
             </Heading>
