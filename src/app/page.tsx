@@ -7,7 +7,7 @@ import {
   Schema,
   TypeFx
 } from "@once-ui-system/core";
-import { ContactForm, Dashboard, Reveal, SpotlightBorder } from "@/components";
+import { ContactForm, Dashboard, Headline, Reveal, SpotlightBorder } from "@/components";
 import { baseURL, home, gallery, person } from "@/resources";
 
 export async function generateMetadata() {
@@ -40,27 +40,12 @@ export default function Home() {
         horizontal="center"
         align="center"
       >
-        {String(home.headline).split(". ").map((phrase, index) =>
-          <RevealFx
-            key={phrase}
-            translateY="16"
-            fillWidth
-            horizontal="center"
-            delay={0.6 * index}
-          >
-            <Heading
-              variant="display-default-xl"
-              style={{ lineHeight: "1.3", letterSpacing: "-1px" }}
-            >
-              {phrase}{index === 0 && "."}
-            </Heading>
-          </RevealFx>
-        )}
+        <Headline />
         <RevealFx
           translateY="16"
           fillWidth
           horizontal="center"
-          delay={1.2}
+          delay={2}
           style={{ paddingTop: "8vh" }}
         >
           <Row center gap="8" s={{ direction: "column" }}>
@@ -71,7 +56,7 @@ export default function Home() {
               <TypeFx
                 variant="heading-default-xl"
                 speed={50}
-                hold={2500}
+                hold={3000}
                 delay={0.4}
                 words={home.roles}
                 style={{ lineHeight: "1.8", letterSpacing: "0.3px" }}

@@ -43,8 +43,6 @@ Without this, you lose email functionality, password protected pages and GitHub 
 
 - Vercel
 
-To find how these technologies were used, see [here](https://hyperdrivemedia.co/work/portfolio-website).
-
 ## Documentation
 
 Docs available [here](https://docs.once-ui.com).
