@@ -46,7 +46,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
         lerp: 0.05,
         duration: 1,
         syncTouch,
-        syncTouchLerp: 0.075,
+        syncTouchLerp: 0.06,
+        touchInertiaExponent: 1.8,
         virtualScroll: OverScroll,
       }}
     >
