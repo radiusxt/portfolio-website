@@ -123,13 +123,14 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
       {gallery &&
         <Loading
           fallback={
-            <Row fill horizontal="center">
+            <Column overflow="hidden">
               <Card
                 direction="row"
+                vertical="center"
                 width="s"
                 border="neutral-alpha-medium"
                 radius="xl"
-                marginX="104"
+                gap="4"
                 s={{
                   direction: "column",
                   style: { width: "60vw" }
@@ -137,14 +138,18 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
               >
                 <Media
                   src=""
+                  minWidth={16}
+                  maxWidth={24}
                   aspectRatio="16/9"
-                  radius="xl"
-                  bottomRadius="l"
+                  radius="l"
+                  border="neutral-alpha-weak"
                   loading
                 />
-                <Skeleton shape="line" height="s" margin="16" />
+                <Column fillWidth paddingX="32" paddingY="24" s={{ horizontal: "center" }}>
+                  <Skeleton shape="line" height="s" marginY="4" />
+                </Column>
               </Card>
-            </Row>
+            </Column>
           }
         >
           <TiltFx intensity={1}>

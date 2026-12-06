@@ -59,38 +59,41 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
   );
 }
 
-function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
-  if (!src) {
-    console.error("Media requires a valid 'src' property.");
-    return;
-  }
+function createImage(imageRatios: Record<string, string> = {}) {
+  return function MDXImage({ alt, src, ...props }: MediaProps & { src: string }) {
+    if (!src) {
+      console.error("Media requires a valid 'src'.");
+      return;
+    }
 
-  return (
-    <Loading
-      fallback={
+    return (
+      <Loading
+        fallback={
+          <Media
+            src=""
+            width="m"
+            radius="xl"
+            border="transparent"
+            aspectRatio={imageRatios[src] ?? "16/9"}
+            marginBottom="4"
+            loading
+          />
+        }
+      >
         <Media
-          src=""
+          src={src}
+          alt={alt}
           width="m"
           radius="xl"
-          border="transparent"
-          aspectRatio="16/9"
+          border="neutral-medium"
           marginBottom="4"
-          loading
+          priority
+          enlarge
+          {...props}
         />
-      }
-    >
-      <Media
-        src={src}
-        alt={alt}
-        width="m"
-        radius="xl"
-        border="neutral-medium"
-        marginBottom="4"
-        enlarge
-        {...props}
-      />
-    </Loading>
-  );
+      </Loading>
+    );
+  };
 }
 
 function slugify(str: string): string {
@@ -200,7 +203,7 @@ const components = {
   h4: createHeading("h4"),
   h5: createHeading("h5"),
   h6: createHeading("h6"),
-  img: createImage,
+  img: createImage(),
   a: CustomLink,
   code: createInlineCode,
   pre: createCodeBlock,
@@ -226,13 +229,20 @@ const components = {
   SmartLink,
 };
 
-type MDXProps = MDXRemoteProps & { components?: typeof components; };
+type MDXProps = MDXRemoteProps & {
+  components?: Partial<typeof components>;
+  imageRatios?: Record<string, string>;
+};
 
-export function MDX(props: MDXProps) {
+export function MDX({ imageRatios, ...props }: MDXProps) {
   return (
     <MDXRemote
       {...props}
-      components={{ ...components, ...(props.components || {}) }}
+      components={{
+        ...components,
+        img: createImage(imageRatios),
+        ...(props.components || {})
+      }}
     />
   );
 }

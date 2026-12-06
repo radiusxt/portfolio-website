@@ -11,9 +11,15 @@ interface SpotlightBorderProps {
   falloff?: number;
 }
 
-/* Dynamic border based on cursor proximity for styling */
+/* Dynamic component border based on cursor proximity */
 export function SpotlightBorder({
-    children, primary, secondary, spread = 100, falloff = 350, ...props }: SpotlightBorderProps) {
+  children,
+  primary,
+  secondary,
+  spread = 100,
+  falloff = 350,
+  ...props
+}: SpotlightBorderProps) {
   const [mobile, setMobile] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -79,10 +85,12 @@ export function SpotlightBorder({
       // opacityPercent scales opacity so glow dims as cursor moves away in either direction.
       const opacityPercent = (proximity * 100).toFixed(1);
 
-      // baseColor blends primary → secondary along the diagonal using t. If no secondary
-      // is provided, the spotlight is a flat primary color regardless of cursor position.
-      const baseColor = secondary ? `color-mix(in srgb, var(--${primary}) ${((1 - t) * 100).toFixed(1)}%,
-        var(--${secondary}) ${(t * 100).toFixed(1)}%)` : `var(--${primary})`;
+      // baseColor blends primary → secondary along the diagonal using t. color-mix gives
+      // primary the remaining space, so only one percentage is needed.
+      const secondaryPercent = (t * 100).toFixed(1);
+      const baseColor = secondary
+        ? `color-mix(in srgb, var(--${primary}), var(--${secondary}) ${secondaryPercent}%)`
+        : `var(--${primary})`;
       
       // peakColor layers the proximity-based opacity fade on top of the diagonal color blend where
       // baseColor gives the hue at this cursor position, then this mix fades it to transparent.
@@ -116,7 +124,7 @@ export function SpotlightBorder({
   }
 
   return (
-    <Flex ref={wrapperRef} position="relative" padding="32">
+    <Flex ref={wrapperRef} fillWidth position="relative" padding="32">
       <div
         ref={glowRef}
         aria-hidden="true"
@@ -134,7 +142,7 @@ export function SpotlightBorder({
           WebkitMaskComposite: "xor",
         }}
       />
-      <Flex zIndex="0" position="relative" {...props}>
+      <Flex zIndex="0" fillWidth position="relative" {...props}>
         {children}
       </Flex>
     </Flex>

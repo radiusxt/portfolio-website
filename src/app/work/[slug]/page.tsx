@@ -14,7 +14,7 @@ import {
 } from "@once-ui-system/core";
 import { about, baseURL, person, work } from "@/resources";
 import { Loading, MDX, Reveal } from "@/components";
-import { formatDate, getPosts } from "@/utils";
+import { formatDate, getImageRatios, getPosts } from "@/utils";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts();
@@ -139,7 +139,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       </RevealFx>
       <Reveal>
         <Column as="article" fill maxWidth="s" gap="xs" paddingBottom="48">
-          <MDX source={post.content} />
+          <MDX source={post.content} imageRatios={getImageRatios(post.content)} />
         </Column>
       </Reveal>
     </Column>

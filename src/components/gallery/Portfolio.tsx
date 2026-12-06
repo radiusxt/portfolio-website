@@ -35,21 +35,23 @@ export function Portfolio() {
                 <Loading
                   fallback={
                     <Card
-                      fill
                       direction="column"
-                      horizontal="center"
                       width="20vw"
-                      border="neutral-medium"
-                      radius="xl"
+                      border="neutral-alpha-medium"
+                      radius="l"
+                      gap="4"
+                      s={{ style: { width: "60vw" }}}
                     >
                       <Media
                         src=""
                         aspectRatio="16/9"
-                        radius="xl"
-                        bottomRadius="l"
+                        border="neutral-alpha-weak"
+                        radius="l"
                         loading
                       />
-                      <Skeleton shape="line" height="s" margin="16" />
+                      <Column fillWidth horizontal="center" paddingX="20" paddingY="16">
+                        <Skeleton shape="line" height="s" marginY="4" />
+                      </Column>
                     </Card>
                   }
                 >

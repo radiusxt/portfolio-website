@@ -41,7 +41,9 @@ export function ProjectCard({ title, description, image, team, tags }: ProjectCa
           gap="12"
         >
           <Loading
-            fallback={<Media src="" aspectRatio="3/2" radius="xl-8" loading /> }
+            fallback={
+              <Media src="" aspectRatio="16/9" radius="xl-8" bottomRadius="l" loading />
+            }
           >
             <Media
               src={image}
