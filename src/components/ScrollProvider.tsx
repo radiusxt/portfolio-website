@@ -3,34 +3,40 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { ReactLenis } from "lenis/react";
 
-// syncTouch stops Safari's own touch scrolling, which also removes pull-to-refresh. A gesture that
-// starts at the top of the page by pulling down is handed back to Safari for its whole duration
-let gesture: "undecided" | "native" | "lenis" = "undecided";
+interface OverScrollProps {
+  deltaY: number;
+  event: WheelEvent | TouchEvent;
+}
 
-function allowPullToRefresh({ deltaY, event }: { deltaY: number; event: WheelEvent | TouchEvent }) {
+let native: boolean | undefined;
+
+/* Restores scroll to refresh functionality */
+function OverScroll({ deltaY, event }: OverScrollProps) {
   if (event.type === "touchstart") {
-    gesture = "undecided";
-  } else if (event.type === "touchmove" && gesture === "undecided" && deltaY !== 0) {
-    // A negative deltaY means the finger is moving down, i.e. scrolling up
-    gesture = window.scrollY <= 0 && deltaY < 0 ? "native" : "lenis";
+    native = undefined;
+
+  } else if (event.type === "touchmove" && native === undefined && deltaY !== 0) {
+    const atTop = window.scrollY <= 0;
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+
+    native = (atTop && deltaY < 0) || (atBottom && deltaY > 0);
   }
 
   // Returning false leaves the event to the browser
-  return !(event.type.startsWith("touch") && gesture === "native");
+  return !(event.type.startsWith("touch") && native);
 }
 
+/* Lenis Smooth Scrolling (compatible with GSAP and mobile devices) */
 export function ScrollProvider({ children }: { children: ReactNode }) {
-  // iOS Safari positions sticky elements off the main thread during native touch scrolling, so
-  // the stacked work cards jitter against GSAP. Letting Lenis drive touch scrolling on iOS keeps
-  // scroll and animation in sync, as wheel scrolling already is on desktop
   const [syncTouch, setSyncTouch] = useState(false);
 
   useEffect(() => {
-    // iPadOS reports a desktop Mac user agent, so also check for touch support
-    const isIOS =
+    const isMobile =
       /iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    setSyncTouch(isIOS);
+    
+    setSyncTouch(isMobile);
   }, []);
 
   return (
@@ -40,8 +46,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
         lerp: 0.05,
         duration: 1,
         syncTouch,
-        syncTouchLerp: 0.05,
-        virtualScroll: allowPullToRefresh,
+        syncTouchLerp: 0.075,
+        virtualScroll: OverScroll,
       }}
     >
       {children}
