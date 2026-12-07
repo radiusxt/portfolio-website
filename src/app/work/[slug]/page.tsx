@@ -78,7 +78,14 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           <Row fillWidth center gap="40">
             {posts.length > 1 &&
               <Scroll href={`${work.path}/${prev.slug}`}>
-                <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                <IconButton
+                  tabIndex={-1}
+                  variant="ghost"
+                  tooltip="Previous"
+                  tooltipPosition="left"
+                  size="xl"
+                  aria-hidden
+                >
                   <Icon name="chevronLeft" size="l" />
                 </IconButton>
               </Scroll>
@@ -92,7 +99,14 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
             </Heading>
             {posts.length > 1 &&
               <Scroll href={`${work.path}/${next.slug}`}>
-                <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                <IconButton
+                  tabIndex={-1}
+                  variant="ghost"
+                  tooltip="Next"
+                  tooltipPosition="right"
+                  size="xl"
+                  aria-hidden
+                >
                   <Icon name="chevronRight" size="l" />
                 </IconButton>
               </Scroll>
