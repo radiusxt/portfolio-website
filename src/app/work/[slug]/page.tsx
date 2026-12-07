@@ -11,7 +11,7 @@ import {
   Row,
   Schema,
   SmartLink,
-  Tag
+  Tag,
 } from "@once-ui-system/core";
 import { Loading, MDX, Reveal, Scroll } from "@/components";
 import { about, baseURL, person, work } from "@/resources";
@@ -81,7 +81,12 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
                 <IconButton
                   tabIndex={-1}
                   variant="ghost"
-                  tooltip="Previous"
+                  aria-label="Previous"
+                  tooltip={
+                    <Heading variant="body-default-m">
+                      Previous
+                    </Heading>
+                  }
                   tooltipPosition="left"
                   size="xl"
                   aria-hidden
@@ -102,7 +107,12 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
                 <IconButton
                   tabIndex={-1}
                   variant="ghost"
-                  tooltip="Next"
+                  aria-label="Next"
+                  tooltip={
+                    <Heading variant="body-default-m">
+                      Next
+                    </Heading>
+                  }
                   tooltipPosition="right"
                   size="xl"
                   aria-hidden
