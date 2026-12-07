@@ -3,6 +3,7 @@ import {
   Column,
   Heading,
   Icon,
+  IconButton,
   Line,
   Media,
   Meta,
@@ -12,8 +13,8 @@ import {
   SmartLink,
   Tag
 } from "@once-ui-system/core";
+import { Loading, MDX, Reveal, Scroll } from "@/components";
 import { about, baseURL, person, work } from "@/resources";
-import { Loading, MDX, Reveal } from "@/components";
 import { formatDate, getImageRatios, getPosts } from "@/utils";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -45,11 +46,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Project({ params }: { params: Promise<{ slug: string | string[] }> }) {
   const routeParams = await params;
   const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join("/") : routeParams.slug || "";
-  const post = getPosts().find((post) => post.slug === slugPath);
+  const posts = getPosts().sort((a, b) => {
+    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+  });
+
+  const index = posts.findIndex((post) => post.slug === slugPath);
+  const post = posts[index];
 
   if (!post) {
     notFound();
   }
+
+  const prev = posts[(index - 1 + posts.length) % posts.length];
+  const next = posts[(index + 1) % posts.length];
 
   return (
     <Column maxWidth="l" direction="column" horizontal="center">
@@ -66,9 +75,29 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       />
       <RevealFx translateY="16" fillWidth delay={0.1}>
         <Column fill maxWidth="l" horizontal="center" align="center" gap="56" paddingBottom="64">
-          <Heading variant="display-default-m">
-            {post.metadata.title}
-          </Heading>
+          <Row fillWidth center gap="40">
+            {posts.length > 1 &&
+              <Scroll href={`${work.path}/${prev.slug}`}>
+                <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                  <Icon name="chevronLeft" size="l" />
+                </IconButton>
+              </Scroll>
+            }
+            <Heading
+              variant="display-default-m"
+              wrap="balance"
+              style={{ lineHeight: "1.3" }}
+            >
+              {post.metadata.title}
+            </Heading>
+            {posts.length > 1 &&
+              <Scroll href={`${work.path}/${next.slug}`}>
+                <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                  <Icon name="chevronRight" size="l" />
+                </IconButton>
+              </Scroll>
+            }
+          </Row>
           <Row gap={post.metadata.publishedAt && post.metadata.link ? "64" : "0"}>
             <Heading as="h2" variant="heading-default-m" onBackground="neutral-weak">
               {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
