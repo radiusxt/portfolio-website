@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import {
+  Animation,
   Column,
   Heading,
   Icon,
@@ -78,47 +79,23 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           <Row fillWidth center gap="40">
             {posts.length > 1 &&
               <Scroll href={`${work.path}/${prev.slug}`}>
-                <IconButton
-                  tabIndex={-1}
-                  variant="ghost"
-                  aria-label="Previous"
-                  tooltip={
-                    <Heading variant="body-default-m">
-                      Previous
-                    </Heading>
-                  }
-                  tooltipPosition="left"
-                  size="xl"
-                  aria-hidden
-                >
-                  <Icon name="chevronLeft" size="l" />
-                </IconButton>
+                <Animation triggerType="hover" slideRight={0.5} fade={1} reverse touch="disable">
+                  <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                    <Icon name="chevronLeft" size="l" />
+                  </IconButton>
+                </Animation>
               </Scroll>
             }
-            <Heading
-              variant="display-default-m"
-              wrap="balance"
-              style={{ lineHeight: "1.3" }}
-            >
+            <Heading variant="display-default-m" wrap="balance" style={{ lineHeight: "1.3" }}>
               {post.metadata.title}
             </Heading>
             {posts.length > 1 &&
               <Scroll href={`${work.path}/${next.slug}`}>
-                <IconButton
-                  tabIndex={-1}
-                  variant="ghost"
-                  aria-label="Next"
-                  tooltip={
-                    <Heading variant="body-default-m">
-                      Next
-                    </Heading>
-                  }
-                  tooltipPosition="right"
-                  size="xl"
-                  aria-hidden
-                >
-                  <Icon name="chevronRight" size="l" />
-                </IconButton>
+                <Animation triggerType="hover" slideLeft={0.5} fade={1} reverse touch="disable">
+                  <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                    <Icon name="chevronRight" size="l" />
+                  </IconButton>
+                </Animation>
               </Scroll>
             }
           </Row>
