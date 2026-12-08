@@ -1,8 +1,8 @@
 ---
 title: "Netprobe"
 publishedAt: "2026-12-11"
-summary: "A lightweight, asynchronous network diagnostics toolkit in Rust covering HTTPS, TCP and UDP, with  verification."
-image: "/images/projects/pr-copilot/agentic-loop.png"
+summary: "A lightweight, asynchronous network diagnostics toolkit in Rust covering HTTPS, TCP and UDP, with verification."
+image: "/images/projects/netprobe/fibre-optics.png"
 team:
   - name: "Nathaniel Chan"
 link: "https://github.com/radiusxt/netprobe"
@@ -11,20 +11,14 @@ tags: ["Rust", "Claude", "Git"]
 
 # Overview
 
-Netprobe is a single asynchronous Rust CLI and library testing network connectivity over HTTPS, TCP and UDP with TLS encryption. I built this to grasp what production network software has to get right: secure defaults, bounded resource use and tests for failure paths.  The probes report min, average and maximum latency with packet loss and exit non-zero when nothing answers, so they work in scripts and health checks.
-The HTTPS side is a hand-written HTTP/1.1 parser, router, server (GET /health, POST /echo) and client running on raw TLS streams, with no hyper, axum or reqwest. The TCP side is a TLS echo server plus a probe that times the TCP connect and the TLS handshake, including certificate verification.
-The UDP side is an echo server and a ping-style probe that tags each datagram with a 4-byte marker and a sequence number, and it is unencrypted by design. A certificate generator produces self-signed development certificates, and the client always verifies the certificate chain and the server name.
-The whole toolkit is covered by 39 automated unit and integration tests, run under cargo fmt --check and clippy -D warnings.
+Netprobe is a lightweight, asynchronous Rust toolkit for testing network connectivity over HTTPS, TCP and UDP. One command-line tool runs echo servers and probes that report latency and packet loss, and the probes exit non-zero on failure so scripts can use them. HTTPS and TCP are always encrypted with TLS. Working with test-driven development, I built this to grasp what production network software must get right: secure defaults, bounded resource use and tests for failure paths.
 
 # Architecture Design
 
 
 
 <Row fillWidth direction="column" horizontal="center" align="center">
-  Observe → Reason → Execute → Evaluate → Repeat
-</Row>
-<Row fillWidth direction="column" horizontal="center" align="center">
-  ![Architecture Diagram](/images/projects/pr-copilot/architecture-diagram.png)
+  ![Architecture Diagram](/images/projects/netprobe/architecture-diagram.png)
   <Text variant="body-default-m" onBackground="neutral-medium">*Architecture Diagram*</Text>
 </Row>
 
