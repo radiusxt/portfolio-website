@@ -15,22 +15,27 @@ Netprobe is a lightweight, asynchronous Rust toolkit for testing network connect
 
 # Architecture Design
 
+Netprobe is a thin command-line layer over a library with one module per protocol and TLS wraps everything except UDP. `main.rs` only parses arguments, prints results and sets the exit code, so all protocol logic lives in the library where integration tests can reach it.
 
+A server takes an already-bound listener, accepts a connection and spawns a task for it, runs the TLS handshake inside that task under a 10-second timeout and parses HTTP requests or echoes bytes before closing. The HTTPS server enforces its size limits before it reads or allocates further and a semaphore holds it to 1,024 maximum concurrent connections. `tcp-probe` opens a TCP connection, completes the TLS handshake while verifying the certificate chain and the server name, records the elapsed time, closes cleanly and repeats for the requested count. `udp-ping` sends a datagram carrying the marker and a sequence number and times the matching reply, ignoring late answers to earlier probes. Both feed one shared latency summary that reports minimum, average and maximum latency plus loss, and the process exits non-zero if nothing gets answered.
 
 <Row fillWidth direction="column" horizontal="center" align="center">
   ![Architecture Diagram](/images/projects/netprobe/architecture-diagram.png)
   <Text variant="body-default-m" onBackground="neutral-medium">*Architecture Diagram*</Text>
 </Row>
 
-
+`certs.rs` generates a self-signed development certificate and key with `rcgen`, and `https.rs` turns them into the rustls server and client configurations `tcp.rs` reuses so both protocols share one TLS setup. Tests build the same configurations from certificates generated in memory, so they never touch files on disk.
 
 # Tradeoffs & Decisions
 
-
+Each major decision gave up some convenience for a smaller attack surface or a smaller scope and I accepted the downsides on purpose. I wrote the HTTP/1.1 layer by hand on raw streams instead of using `hyper`, `axum` or `reqwest`, because the aim was to learn the protocol and its failure modes. The tradeoff is more code and ownership of the parsing risks so the parser rejects Transfer-Encoding and non-numeric Content-Length headers. I scoped the project the same way, with echo servers and latency probes instead of reliable UDP, a DNS client or QUIC. This way, I could finish it with tests and put the depth into security and failure-path testing. For TCP I first built TLS as an opt-in `--tls` flag, then made TLS mandatory with no plaintext mode. With a flag, one forgotten option sends plaintext and with no plaintext mode that mistake cannot happen. The tradeoff is I can no longer debug with nc and must use openssl s_client instead. The change left one code path instead of two. Certificate checks follow the same rule. There is no skip-verify option because such flags get copied into scripts and remain there. Thus, a development certificate is trusted explicitly with `--ca-cert`. The downside is development needs gen-cert to run first. On the server, I chose rustls with the ring backend over aws-lc-rs to avoid extra build tooling and a second crypto provider. This adds unnecessary complexity that sits outside the scope of this project. I run each TLS handshake inside the connection's own task with a 10-second timeout, rather than in the accept loop, so a silent client cannot stall new connections. A test connects without ever handshaking while another client succeeds and the drawback is a slow client holds one task until the timeout.
 
 # Challenges & Insights
 
-
+The hardest parts were the places where TLS changes how ordinary I/O code behaves. A TLS stream has no into_split, so the echo loop uses tokio::io::split to read and write independently. Closing also needs care: calling shutdown() sends the TLS close_notify alert, and without it rustls reports the connection as truncated, which shows up in the server log whenever a client disconnects without closing cleanly.
+The second challenge was making one misbehaving client harmless to the others. Running the TLS handshake in the accept loop would let a client that connects and says nothing stall every new connection, so the handshake runs inside each connection's task under a 10-second timeout. A test now holds a silent connection open while another client completes a full exchange, which turns a design intention into a checked guarantee.
+Testing the security properties was harder than testing the working path. A test that a plaintext client gets no echo has to pass whatever the server sends back, whether a TLS alert or a closed socket, so it asserts only that the reply is not the echoed bytes. The tests also avoid files and fixed ports: certificates are generated in memory, and every server binds to port 0 and reads back the real address, so tests never collide. Dependency churn was a smaller problem, since rcgen's API changed between releases and the project pins it to 0.13.
+The main lesson is that secure by default works better as a design constraint than as an option. Removing the plaintext mode was cheaper and safer than supporting it carefully, and it also removed a branch from the code. The second lesson is that limits belong at the edge: each cap on header size, body size, connections and time is enforced before the server reads or allocates more. The third is that failure-path tests, such as an untrusted certificate, a wrong hostname or a silent client, are where the real guarantees get proven.
 
 # Outcomes
 
