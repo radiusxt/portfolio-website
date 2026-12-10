@@ -12,7 +12,7 @@ export default async function sitemap() {
   );
 
   const routes = activeRoutes.map((route) => ({
-    url: `${baseURL}${route !== "/" ? route : ""}`,
+    url: `${baseURL}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));
 

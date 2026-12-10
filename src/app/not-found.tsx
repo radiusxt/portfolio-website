@@ -20,13 +20,13 @@ export default function NotFound() {
         <Starfield multi />
       </Column>
       <Column center gap="32">
-        <Heading variant="display-strong-xl">
+        <Heading as="h1" variant="display-strong-xl">
           404
         </Heading>
-        <Heading variant="display-default-m">
+        <Heading as="h2" variant="display-default-m">
           Page Not Found
         </Heading>
-        <Heading variant="body-default-xl" onBackground="neutral-weak">
+        <Heading as="p" variant="body-default-xl" onBackground="neutral-weak">
           The page you're looking for doesn't exist.
         </Heading>
       </Column>

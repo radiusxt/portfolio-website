@@ -4,14 +4,23 @@ export interface Day {
   level: 0 | 1 | 2 | 3 | 4;
 }
 
-export async function getContributions(username: string) {
-  const response = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
-    { next: { revalidate: 60 * 60 * 12 } },
-  );
+/* Returns the last 12 months of contributions, or null if API is unavailable */
+export async function getContributions(username: string): Promise<Day[] | null> {
+  try {
+    const response = await fetch(
+      `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+      { next: { revalidate: 60 * 60 * 12 } },
+    );
 
-  const data = await response.json();
-  return data.contributions as Day[];
+    if (!response.ok) {
+      return null;
+    }
+
+    const data = await response.json();
+    return data.contributions ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getLastCommit(name: string): Promise<string | null> {

@@ -9,7 +9,7 @@ export function Skills() {
       {about.technical.category.map((category, index) => 
         <Reveal key={`${category.title}`}>
           <Column fillWidth align="center" gap="48">
-            <Heading variant="display-default-xs">
+            <Heading as="h2" variant="display-default-xs">
               {category.title}
             </Heading>
             <Heading

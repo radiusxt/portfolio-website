@@ -9,7 +9,7 @@ import type {
   StyleConfig,
 } from "@/types";
 
-export const baseURL: string = "https://hyperdrivemedia.co/";
+export const baseURL: string = "https://hyperdrivemedia.co";
 
 export const routes: RoutesConfig = {
   "/": true,

@@ -16,6 +16,7 @@ function Letters({ text }: { text: string }) {
       <Heading as="span" className={styles.word} aria-hidden>
         {Array.from(segmenter.segment(word), ({ segment, index }) =>
           <Heading
+            as="span"
             key={index}
             className={styles.char}
             variant="display-default-xl"

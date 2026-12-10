@@ -93,7 +93,7 @@ export function ContactForm() {
     <Column fillWidth horizontal="center" gap="l">
       <Reveal>
         <Column gap="40">
-          <Heading variant="display-default-m" paddingBottom="16">
+          <Heading as="h2" variant="display-default-m" paddingBottom="16">
             Get in Touch
           </Heading>
           <Heading as="p" variant="heading-default-s" align="center" paddingBottom="16">

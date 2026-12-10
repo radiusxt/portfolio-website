@@ -73,6 +73,11 @@ function getMonthLabels(weeks: Day[][]) {
 /* Returns a GitHub Contribution Graph over 12 months */
 export async function ContributionGraph({ username }: { username: string }) {
   const contributions = await getContributions(username);
+
+  if (!contributions) {
+    return null;
+  }
+
   const weeks = groupByWeek(contributions);
   const labels = getMonthLabels(weeks);
   const labelByCol = new Map(labels.map(({ label, col }) => [col, label]));

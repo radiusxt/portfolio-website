@@ -103,7 +103,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
               </Heading>
             </Column>
             <Column flex="1" textVariant="body-default-s">
-              <Heading variant="body-default-s">
+              <Heading as="div" variant="body-default-s">
                 <ProgressBar
                   value={item.progress}
                   labelPosition="right"

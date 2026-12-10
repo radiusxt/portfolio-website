@@ -58,7 +58,7 @@ export function ProjectCard({ title, description, image, team, tags }: ProjectCa
             s={{ direction: "column", horizontal: "center" }}
           >
             <Column flex={8}>
-              <Heading variant="heading-default-xl" wrap="pretty" paddingBottom="16">
+              <Heading as="h2" variant="heading-default-xl" wrap="pretty" paddingBottom="16">
                 {title}
               </Heading>
               {tags && tags.length > 0 && 
@@ -113,7 +113,7 @@ export function ProjectCard({ title, description, image, team, tags }: ProjectCa
           paddingTop="48"
         >
           <Row vertical="center" gap="4">
-            <Heading variant="heading-default-xl">
+            <Heading as="span" variant="heading-default-xl">
               Explore Case Study
             </Heading>
             <Icon name="chevronRight" size="m" />
