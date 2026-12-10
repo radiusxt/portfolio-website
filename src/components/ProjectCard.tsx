@@ -18,7 +18,6 @@ interface ProjectCardProps {
   description: string;
   image: string;
   team: Team[];
-  link?: string;
   tags?: string[];
 }
 

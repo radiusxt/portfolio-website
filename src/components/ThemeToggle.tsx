@@ -5,14 +5,9 @@ import { Button, useTheme } from "@once-ui-system/core";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [_, setMounted] = useState(false);
   const [currentTheme, setCurrentTheme] = useState("dark");
 
-  useEffect(() => {
-    setMounted(true);
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, []);
-
+  // Also runs on mount, so it picks up the theme set before hydration
   // biome-ignore lint/correctness/useExhaustiveDependencies: Re-reads data-theme on theme change
   useEffect(() =>
     setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light"), [theme]

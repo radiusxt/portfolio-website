@@ -18,7 +18,6 @@ export function SpotlightBorder({
   secondary,
   spread = 100,
   falloff = 350,
-  ...props
 }: SpotlightBorderProps) {
   const [mobile, setMobile] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -142,7 +141,7 @@ export function SpotlightBorder({
           WebkitMaskComposite: "xor",
         }}
       />
-      <Flex zIndex="0" fillWidth position="relative" {...props}>
+      <Flex zIndex="0" fillWidth position="relative">
         {children}
       </Flex>
     </Flex>

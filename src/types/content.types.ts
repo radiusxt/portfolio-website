@@ -1,5 +1,4 @@
 import type { zones } from "tzdata";
-import type { Entry, GitHubEntry } from "@/components/Dashboard";
 import type { IconName } from "@/resources/icons";
 
 /** IANA time zone string */
@@ -7,18 +6,12 @@ type IANATimeZone = Extract<keyof typeof zones, string>;
 
 /** Represents the featured person in the portfolio */
 export interface Person {
-  /** First name */
-  firstName: string;
-  /** Last name  */
-  lastName: string;
   /** The name you want to display, allows variations like nicknames */
   name: string;
   /** Role or job title */
   role: string;
   /** Path to avatar image */
   image: string;
-  /** Email address */
-  email: string;
   /** IANA time zone location */
   location: IANATimeZone;
 }
@@ -46,6 +39,30 @@ export interface BasePageConfig {
   /** OG Image */
   image?: `/images/${string}` | string;
 }
+
+/** Dashboard activity with a written status message */
+export type Entry = {
+  /** Empty for a written entry */
+  type: "";
+  /** Project title */
+  title: string;
+  /** Status message */
+  message: string;
+  /** Progress out of 100 */
+  progress: number;
+};
+
+/** Dashboard activity that shows the latest commit message of a GitHub repo */
+export type GitHubEntry = {
+  /** Marks a GitHub entry */
+  type: "gh";
+  /** Project title */
+  title: string;
+  /** Repository as "owner/repo" */
+  name: string;
+  /** Progress out of 100 */
+  progress: number;
+};
 
 /** Home page configuration */
 export interface Home extends BasePageConfig {
@@ -100,7 +117,7 @@ export interface About extends BasePageConfig {
         /** Skill name */
         name: string;
         /** Skill icon */
-        icon: string;
+        icon: IconName;
       }>;
     }>;
   };

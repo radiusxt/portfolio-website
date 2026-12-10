@@ -22,7 +22,7 @@ https://hyperdrivemedia.co. Pages: home (`/`), about (`/about`), work/case studi
 | Email | **Resend** (sending) + **Emailable** (address verification) in `/api/contact` |
 | Analytics | `@vercel/analytics`, `@vercel/speed-insights` |
 | Icons | `react-icons`, registered in `src/resources/icons.ts` |
-| Lint / format | **Biome** (no ESLint config is used, despite `eslint` in devDependencies) |
+| Lint / format | **Biome** (there is no ESLint) |
 | Package manager | **pnpm** (`packageManager: pnpm@12`), Node **24.x** |
 
 `recharts`, `prismjs` and `compressorjs` are not imported directly. Once UI needs them for

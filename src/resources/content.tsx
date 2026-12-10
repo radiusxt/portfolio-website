@@ -1,12 +1,9 @@
 import type { About, Gallery, Home, Person, Social, Work } from "@/types";
 
 export const person: Person = {
-  firstName: "Nathaniel",
-  lastName: "Chan",
   name: "Nathaniel Chan",
   role: "Software Engineer & Sports Photographer",
   image: "/images/brand/avatar.jpg",
-  email: process.env.EMAIL_ADDRESS ?? "",
   location: "Australia/Brisbane",
 };
 

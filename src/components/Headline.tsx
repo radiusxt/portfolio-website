@@ -34,7 +34,7 @@ function Letters({ text }: { text: string }) {
 /* Headline Element on Home Page */
 export function Headline() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const phrases = String(home.headline).split(". ");
+  const phrases = String(home.headline).split(/(?<=\.)\s+/);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -65,16 +65,16 @@ export function Headline() {
 
   return (
     <Column className={styles.pending} ref={rootRef} fillWidth horizontal="center">
-      {phrases.map((phrase, index) =>
+      {phrases.map((phrase) =>
         <Heading
           as="h1"
           key={phrase}
           variant="display-default-xl"
           data-line
-          aria-label={`${phrase}${index === 0 ? "." : ""}`}
+          aria-label={phrase}
           style={{ lineHeight: "1.3", letterSpacing: "-1px" }}
         >
-          <Letters text={`${phrase}${index === 0 ? "." : ""}`} />
+          <Letters text={phrase} />
         </Heading>
       )}
     </Column>

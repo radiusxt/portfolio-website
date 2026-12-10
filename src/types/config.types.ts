@@ -80,35 +80,3 @@ export type SameAsConfig = {
   linkedin: string;
   picflow: string;
 };
-
-/**
- * Social sharing configuration for blog posts.
- */
-export type SocialSharingConfig = {
-  display: boolean;
-  platforms: {
-    x: boolean;
-    linkedin: boolean;
-    facebook: boolean;
-    pinterest: boolean;
-    whatsapp: boolean;
-    reddit: boolean;
-    telegram: boolean;
-    email: boolean;
-    copyLink: boolean;
-  };
-};
-
-/**
- * Top-level config types for once-ui.config.js
- */
-export type OnceUIConfig = {
-  routes: RoutesConfig;
-  baseURL: string;
-  fonts: FontsConfig;
-  style: StyleConfig;
-  schema: SchemaConfig;
-  sameAs: SameAsConfig;
-  socialSharing: SocialSharingConfig;
-  dataStyle: DataStyleConfig;
-};

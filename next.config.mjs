@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  pageExtensions: ["ts", "tsx"],
   transpilePackages: ["next-mdx-remote"],
   allowedDevOrigins: ["192.168.4.*"],
   outputFileTracingExcludes: {

@@ -11,9 +11,10 @@ import { gallery } from "@/resources";
 
 /* Gallery Highlights */
 export function Highlights() {
-  const top = gallery.images.slice(0, 8);
-  const middle = gallery.images.slice(8, 16);
-  const bottom = gallery.images.slice(16, 24);
+  const perRow = Math.ceil(gallery.images.length / 3);
+  const [top, middle, bottom] = [0, 1, 2].map((row) =>
+    gallery.images.slice(row * perRow, (row + 1) * perRow),
+  );
 
   return (
     <Column fill center s={{ style: { minWidth: "100vw" }}}>

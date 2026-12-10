@@ -23,12 +23,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join("/") : routeParams.slug || "";
-
-  const posts = getPosts();
-  const post = posts.find((post) => post.slug === slugPath);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getPosts().find((post) => post.slug === slug);
 
   if (!post) {
     return {};
@@ -44,14 +41,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /* Case Study Page Layout */
-export default async function Project({ params }: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join("/") : routeParams.slug || "";
+export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const posts = getPosts().sort((a, b) => {
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
-  const index = posts.findIndex((post) => post.slug === slugPath);
+  const index = posts.findIndex((post) => post.slug === slug);
   const post = posts[index];
 
   if (!post) {

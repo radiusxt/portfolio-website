@@ -3,7 +3,6 @@ export { ContributionGraph } from "@/components/ContributionGraph";
 export { Dashboard } from "@/components/Dashboard";
 export { Footer } from "@/components/Footer";
 export { Header } from "@/components/Header";
-export { HeadingLink } from "@/components/HeadingLink";
 export { Headline } from "@/components/Headline";
 export { Loading } from "@/components/Loading";
 export { MDX } from "@/components/mdx";

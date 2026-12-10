@@ -12,20 +12,7 @@ import {
 } from "@once-ui-system/core";
 import { ContributionGraph, Loading } from "@/components";
 import { getLastCommit, getOgData } from "@/lib";
-
-export type Entry = {
-  type: "";
-  title: string;
-  message: string;
-  progress: number;
-};
-
-export type GitHubEntry = {
-  type: "gh";
-  title: string;
-  name: string;
-  progress: number;
-};
+import type { Entry, GitHubEntry } from "@/types";
 
 interface DashboardProps {
   username: string;

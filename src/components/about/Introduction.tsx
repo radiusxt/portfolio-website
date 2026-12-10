@@ -1,14 +1,14 @@
 "use client";
 
 import gsap from "gsap";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Button, Column, Heading, Media, RevealFx, Row } from "@once-ui-system/core";
 import { Loading, SpotlightBorder } from "@/components";
 import { about, person, social } from "@/resources";
 
-/* Introduction */
-export function Introduction() {
-  const indexRef = useRef(0);
+/* Cycles through greetings, swapping text while it's flipped out of view */
+function Greeting() {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const el = document.getElementById("greeting");
@@ -27,10 +27,7 @@ export function Introduction() {
       duration: TRANSITION,
       ease: "power2.in",
       transformOrigin: "bottom",
-      onComplete: () => {
-        indexRef.current = (indexRef.current + 1) % about.greetings.length;
-        el.textContent = about.greetings[indexRef.current];
-      },
+      onComplete: () => setIndex((i) => (i + 1) % about.greetings.length),
     }).to(el, {
       scaleY: 1,
       opacity: 1,
@@ -42,6 +39,15 @@ export function Introduction() {
     return () => { tl.kill(); };
   }, []);
 
+  return (
+    <Heading id="greeting" variant="display-default-xl">
+      {about.greetings[index]}
+    </Heading>
+  );
+}
+
+/* Introduction */
+export function Introduction() {
   return (
     <Row
       id={about.title}
@@ -58,9 +64,7 @@ export function Introduction() {
       <RevealFx translateY="16" fillWidth horizontal="center">
         <Column fill gap="32">
           <Row s={{ hide: true }}>
-            <Heading id="greeting" variant="display-default-xl">
-              {about.greetings[0]}
-            </Heading>
+            <Greeting />
           </Row>
           <Heading as="h2" variant="display-default-l">
             {about.kicker}

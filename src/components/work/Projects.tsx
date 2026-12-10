@@ -119,7 +119,6 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
                   description={metadata.summary}
                   image={metadata.image}
                   team={metadata.team}
-                  link={metadata.link || ""}
                   tags={metadata.tags || []}
                 />
               </TiltFx>

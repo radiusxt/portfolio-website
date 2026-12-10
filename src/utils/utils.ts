@@ -2,7 +2,6 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { notFound } from "next/navigation";
 
 export type Post = {
   metadata: Metadata;
@@ -26,10 +25,10 @@ type Metadata = {
   link?: string;
 };
 
-/* Returns an mdx file from a path */
+/* Returns the mdx files in a directory, or none if it doesn't exist */
 function getMDXFiles(dir: string) {
   if (!fs.existsSync(dir)) {
-    notFound();
+    return [];
   }
 
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
@@ -37,10 +36,6 @@ function getMDXFiles(dir: string) {
 
 /* Returns content inside an mdx file */
 function readMDXFile(filePath: string) {
-  if (!fs.existsSync(filePath)) {
-    notFound();
-  }
-
   const rawContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(rawContent);
   const metadata: Metadata = {

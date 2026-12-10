@@ -79,7 +79,7 @@ import {
 
 import { VscVscode } from "react-icons/vsc";
 
-export const iconLibrary: Record<string, IconType> = {
+export const iconLibrary = {
   arrowDown: HiArrowDown,
   arrowRight: HiArrowRight,
   arrowUpRight: HiArrowUpRight,
@@ -149,7 +149,7 @@ export const iconLibrary: Record<string, IconType> = {
   vscode: VscVscode,
   whatsapp: FaWhatsapp,
   x: FaX,
-};
+} satisfies Record<string, IconType>;
 
 export type IconLibrary = typeof iconLibrary;
 export type IconName = keyof IconLibrary;
