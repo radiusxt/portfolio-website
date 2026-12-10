@@ -26,7 +26,6 @@ export function ProjectCard({ title, description, image, team, tags }: ProjectCa
   return (
     <Hover
       fillWidth
-      tabIndex={-1}
       hideDelay={120}
       trigger={
         <Card

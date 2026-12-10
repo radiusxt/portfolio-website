@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+    image: post.metadata.image || `/api/og/generate?title=${encodeURIComponent(work.title)}`,
     path: `${work.path}/${post.slug}`,
   });
 }
@@ -67,16 +67,19 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
         dateModified={post.metadata.publishedAt}
-        image={post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`}
+        image={post.metadata.image || `/api/og/generate?title=${encodeURIComponent(work.title)}`}
         author={{ name: person.name, url: `${baseURL}${about.path}`, image: `${baseURL}${person.image}` }}
       />
       <RevealFx translateY="16" fillWidth delay={0.1}>
         <Column fill maxWidth="l" horizontal="center" align="center" gap="56" paddingBottom="64">
           <Row fillWidth center gap="40">
             {posts.length > 1 &&
-              <Scroll href={`${work.path}/${prev.slug}`}>
+              <Scroll
+                href={`${work.path}/${prev.slug}`}
+                label={`Previous case study: ${prev.metadata.title}`}
+              >
                 <Animation triggerType="hover" slideRight={0.5} fade={1} reverse touch="disable">
-                  <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                  <IconButton variant="ghost" size="xl" aria-hidden>
                     <Icon name="chevronLeft" size="l" />
                   </IconButton>
                 </Animation>
@@ -86,9 +89,12 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
               {post.metadata.title}
             </Heading>
             {posts.length > 1 &&
-              <Scroll href={`${work.path}/${next.slug}`}>
+              <Scroll
+                href={`${work.path}/${next.slug}`}
+                label={`Next case study: ${next.metadata.title}`}
+              >
                 <Animation triggerType="hover" slideLeft={0.5} fade={1} reverse touch="disable">
-                  <IconButton tabIndex={-1} variant="ghost" size="xl" aria-hidden>
+                  <IconButton variant="ghost" size="xl" aria-hidden>
                     <Icon name="chevronRight" size="l" />
                   </IconButton>
                 </Animation>

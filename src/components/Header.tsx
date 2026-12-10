@@ -52,7 +52,6 @@ export function Header() {
                 <Button
                   variant="ghost"
                   prefixIcon="home"
-                  tabIndex={-1}
                   weight="default"
                   size="xl"
                   aria-hidden
@@ -70,7 +69,6 @@ export function Header() {
                     <Button
                       variant="ghost"
                       prefixIcon={icon}
-                      tabIndex={-1}
                       label={showLabel ? label : undefined}
                       aria-label={label}
                       weight="default"
