@@ -19,11 +19,6 @@ import type {
 export type RoutesConfig = Record<`/${string}`, boolean>;
 
 /**
- * Protected route configuration.
- */
-export type ProtectedRoutesConfig = Record<`/${string}`, boolean>;
-
-/**
  * Font configuration for each variant.
  */
 export type FontsConfig = {
@@ -83,6 +78,7 @@ export type SchemaConfig = {
 export type SameAsConfig = {
   github: string;
   linkedin: string;
+  picflow: string;
 };
 
 /**
@@ -108,7 +104,6 @@ export type SocialSharingConfig = {
  */
 export type OnceUIConfig = {
   routes: RoutesConfig;
-  protectedRoutes: ProtectedRoutesConfig;
   baseURL: string;
   fonts: FontsConfig;
   style: StyleConfig;

@@ -11,7 +11,7 @@ import {
   TiltFx
 } from "@once-ui-system/core";
 import { ContributionGraph, Loading } from "@/components";
-import { getLastCommit } from "@/lib";
+import { getLastCommit, getOgData } from "@/lib";
 
 export type Entry = {
   type: ""
@@ -45,7 +45,10 @@ async function resolveItem(item: Entry | GitHubEntry): Promise<Omit<Entry, "type
 
 /* A dashboard component displaying what I'm working on */
 export async function Dashboard({ username, activity, gallery }: DashboardProps) {
-  const items = await Promise.all(activity.map(resolveItem));
+  const [items, og] = await Promise.all([
+    Promise.all(activity.map(resolveItem)),
+    gallery ? getOgData(gallery) : null,
+  ]);
 
   return (
     <Column fillWidth gap="32">
@@ -120,7 +123,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
         <ContributionGraph username={username} />
       </Column>
       <Line background="brand-strong" height="1" radius="l" />
-      {gallery &&
+      {og?.image &&
         <Loading
           fallback={
             <Column overflow="hidden">
@@ -155,7 +158,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
           <TiltFx intensity={1}>
             <OgCard
               direction="row"
-              url={gallery}
+              ogData={og}
               favicon={false}
               description={false}
               width="s"

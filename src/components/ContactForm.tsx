@@ -66,7 +66,7 @@ export function ContactForm() {
       if (response.ok) {
         addToast({
           variant: "success",
-          message: "Message received! I'll respond to your inquiry as soon as possible.",
+          message: "Message Received!",
         });
 
         setFormData({ name: "", email: "", message: "" });

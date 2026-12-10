@@ -22,8 +22,8 @@ pnpm dev
 
 ## Environment Variables
 
-Set up an ```.env``` file with your dedicated email address, a password and GitHub/Resend/Emailable API keys.
-Without this, you lose email functionality, password protected pages and GitHub profile information.
+Set up an ```.env``` file with your dedicated email address and GitHub/Resend/Emailable API keys.
+Without this, you lose email functionality and GitHub profile information.
 
 ## Tech Stack
 

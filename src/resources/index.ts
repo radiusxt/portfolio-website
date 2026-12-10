@@ -13,7 +13,6 @@ export {
   baseURL,
   dataStyle,
   fonts,
-  protectedRoutes,
   routes,
   sameAs,
   schema,

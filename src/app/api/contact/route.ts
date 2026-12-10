@@ -9,9 +9,9 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { name, email, description } = await req.json();
+    const { name, email, message } = await req.json();
 
-    if (!name || !email || !description) {
+    if (!name || !email || !message) {
       return NextResponse.json({ message: "All fields are required" }, { status: 400 });
     }
     
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       to: [process.env.EMAIL_ADDRESS],
       replyTo: email,
       subject: `New Message from ${name}`,
-      text: `Name: ${name}\n\nEmail: ${email}\n\nMessage:\n\n${description}`,
+      text: `Name: ${name}\n\nEmail: ${email}\n\nMessage:\n\n${message}`,
     });
 
     if (error) {

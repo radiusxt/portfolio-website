@@ -3,7 +3,6 @@ import { home } from "@/resources";
 import type {
   DataStyleConfig,
   FontsConfig,
-  ProtectedRoutesConfig,
   RoutesConfig,
   SameAsConfig,
   SchemaConfig,
@@ -18,8 +17,6 @@ export const routes: RoutesConfig = {
   "/work": true,
   "/gallery": true,
 };
-
-export const protectedRoutes: ProtectedRoutesConfig = {};
 
 export const heading = Rubik({
   variable: "--font-heading",
@@ -100,4 +97,5 @@ export const schema: SchemaConfig = {
 export const sameAs: SameAsConfig = {
   github: "https://github.com/radiusxt",
   linkedin: "https://www.linkedin.com/in/nathaniel-chan-/",
+  picflow: "https://hyperdrivemedia.picflow.com/",
 };

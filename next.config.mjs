@@ -10,9 +10,6 @@ const nextConfig = {
   images: {
     localPatterns: [
       {
-        pathname: "/api/og/proxy",
-      },
-      {
         pathname: "/**",
       },
     ],

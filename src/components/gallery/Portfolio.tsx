@@ -9,12 +9,20 @@ import {
   TiltFx
 } from "@once-ui-system/core";
 import { Loading, Reveal } from "@/components";
+import { getOgData } from "@/lib";
 import { gallery } from "@/resources";
 
 /* Photography Portfolio */
-export function Portfolio() {
-  const sport = gallery.galleries.filter((gallery) => gallery.type === "sport");
-  const travel = gallery.galleries.filter((gallery) => gallery.type === "travel");
+export async function Portfolio() {
+  const cards = await Promise.all(
+    gallery.galleries.map(async (item) => ({
+      ...item,
+      og: await getOgData(item.link)
+    }))
+  );
+
+  const sport = cards.filter((card) => card.type === "sport");
+  const travel = cards.filter((card) => card.type === "travel");
 
   return (
     <Column fill center s={{ style: { minWidth: "100vw" }}}>
@@ -30,7 +38,7 @@ export function Portfolio() {
             width="80"
           />
           <AutoScroll speed="medium" hover="slow" reverse={index % 2 === 0}>
-            {galleries.map(({ link }) =>
+            {galleries.map(({ link, og }) =>
               <Column key={link} center margin="16" s={{ style: { width: "60vw" }}}>
                 <Loading
                   fallback={
@@ -57,7 +65,7 @@ export function Portfolio() {
                 >
                   <TiltFx intensity={2}>
                     <OgCard
-                      url={link}
+                      ogData={og}
                       description={false}
                       favicon={false}
                       width="20vw"
