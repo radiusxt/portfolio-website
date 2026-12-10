@@ -1,4 +1,4 @@
-import 'server-only';
+import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -8,7 +8,7 @@ export type Post = {
   metadata: Metadata;
   slug: string;
   content: string;
-}
+};
 
 export type Team = {
   name: string;
@@ -60,7 +60,7 @@ function readMDXFile(filePath: string) {
 /* Replaces [slug] with page title */
 function getMDXData(dir: string) {
   const mdxFiles = getMDXFiles(dir);
-  
+
   return mdxFiles.map((file) => {
     const { metadata, content } = readMDXFile(path.join(dir, file));
     const slug = path.basename(file, path.extname(file));

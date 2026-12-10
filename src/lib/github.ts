@@ -7,9 +7,9 @@ export interface Day {
 export async function getContributions(username: string) {
   const response = await fetch(
     `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
-    { next: { revalidate: 60 * 60 * 12 } }
+    { next: { revalidate: 60 * 60 * 12 } },
   );
-  
+
   const data = await response.json();
   return data.contributions as Day[];
 }
@@ -17,14 +17,15 @@ export async function getContributions(username: string) {
 export async function getLastCommit(name: string): Promise<string | null> {
   const [owner, repo] = name.split("/");
   const response = await fetch(
-    `https://api.github.com/repos/${owner}/${repo}/commits?per_page=1`,
-    { headers: {
+    `https://api.github.com/repos/${owner}/${repo}/commits?per_page=1`, {
+      headers: {
         Accept: "application/vnd.github+json",
         ...(process.env.GITHUB_API_KEY && { 
           Authorization: `Bearer ${process.env.GITHUB_API_KEY}`
         })
-      }, next: { revalidate: 3600 }
-    }
+      },
+      next: { revalidate: 3600 }
+    },
   );
 
   if (!response.ok) {

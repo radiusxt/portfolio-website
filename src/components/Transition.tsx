@@ -15,7 +15,7 @@ export function Transition({ children }: { children: ReactNode }) {
       style={{
         opacity: exiting ? 0 : 1,
         transform: exiting ? "translateY(var(--static-space-16))" : "translateY(0)",
-        transition: "opacity 200ms ease, transform 200ms ease"
+        transition: "opacity 200ms ease, transform 200ms ease",
       }}
     >
       {children}

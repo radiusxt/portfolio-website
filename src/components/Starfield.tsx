@@ -26,7 +26,7 @@ export function Starfield({ count = 600, speed = 150, multi }: StarfieldProps) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    
+
     if (!canvas) {
       return;
     }
@@ -103,7 +103,7 @@ export function Starfield({ count = 600, speed = 150, multi }: StarfieldProps) {
 
       for (const star of stars) {
         star.z -= speed * dt;
-        
+
         // Star has reached the camera (or gone past MIN_Z) so send it
         // back to the far plane and start its journey again.
         // This is what creates the "continuous stream of stars" effect.
@@ -116,7 +116,7 @@ export function Starfield({ count = 600, speed = 150, multi }: StarfieldProps) {
         if (px < 0 || px >= width || py < 0 || py >= height) {
           continue;
         }
-        
+
         // Used to scale size and alpha so stars grow
         // and brighten as they get closer.
         // Clamps to [0, 1] to accomodate viewport resize.
@@ -126,11 +126,10 @@ export function Starfield({ count = 600, speed = 150, multi }: StarfieldProps) {
 
         if (multi) {
           ctx.fillStyle = `hsl(${star.hue}, 100%, 50%)`;
-          
         } else {
           ctx.fillStyle = "white";
         }
-        
+
         ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.arc(px, py, size, 0, Math.PI * 2);
@@ -157,11 +156,10 @@ export function Starfield({ count = 600, speed = 150, multi }: StarfieldProps) {
 
     if (reduceMotion) {
       tick(0);
-
     } else {
       animationId = requestAnimationFrame(tick);
     }
-    
+
     let resizeTimeout: ReturnType<typeof setTimeout>;
 
     const handleResize = () => {

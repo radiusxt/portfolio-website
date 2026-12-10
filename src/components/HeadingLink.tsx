@@ -28,7 +28,7 @@ export function HeadingLink({ id, level, children, style }: HeadingLinkProps) {
           variant: "danger",
           message: "Failed to copy link.",
         });
-      }
+      },
     );
   };
 
@@ -64,4 +64,4 @@ export function HeadingLink({ id, level, children, style }: HeadingLinkProps) {
       />
     </Flex>
   );
-};
+}

@@ -21,7 +21,7 @@ export interface Person {
   email: string;
   /** IANA time zone location */
   location: IANATimeZone;
-};
+}
 
 /** Social link configuration */
 export interface Social extends Array<{

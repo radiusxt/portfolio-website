@@ -13,8 +13,11 @@ import styles from "./ContributionGraph.module.scss";
 
 // From low to high # of contributions
 const levelColors: Colors[] = [
-  "neutral-medium", "accent-alpha-medium", "accent-alpha-strong",
-  "brand-alpha-strong", "brand-strong"
+  "neutral-medium",
+  "accent-alpha-medium",
+  "accent-alpha-strong",
+  "brand-alpha-strong",
+  "brand-strong",
 ];
 
 const MONTH_NAMES = [
@@ -29,7 +32,6 @@ function groupByWeek(days: Day[]) {
 
     if (isSunday || weeks.length === 0) {
       weeks.push([day]);
-
     } else {
       weeks[weeks.length - 1].push(day);
     }
@@ -42,7 +44,7 @@ function groupByWeek(days: Day[]) {
 
 /* Outputs a list of { label, column } pairs to find month change */
 function getMonthLabels(weeks: Day[][]) {
-  const positions: { label: string, col: number }[] = [];
+  const positions: { label: string; col: number }[] = [];
   let lastMonth = -1;
 
   weeks.forEach((week, col) => {

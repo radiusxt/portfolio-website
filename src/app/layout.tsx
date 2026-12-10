@@ -7,8 +7,8 @@ import Script from "next/script";
 import { Column, Flex, Meta, Particle, RevealFx } from "@once-ui-system/core";
 import { Footer, Header, Providers, RouteGuard, Starfield, Transition } from "@/components";
 import { baseURL, dataStyle, fonts, home, style } from "@/resources";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export async function generateMetadata() {
   return Meta.generate({

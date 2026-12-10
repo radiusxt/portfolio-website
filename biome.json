@@ -20,6 +20,22 @@
       "preset": "recommended",
       "complexity": {
         "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noUnknownPseudoClass": {
+          "level": "on",
+          "options": { "ignore": ["global"] }
+        }
+      },
+      "style": {
+        "noDescendingSpecificity": "off"
+      }
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
       }
     }
   },

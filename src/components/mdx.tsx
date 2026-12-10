@@ -22,7 +22,7 @@ import {
   SmartLink,
   Table,
   Text,
-  type TextProps
+  type TextProps,
 } from "@once-ui-system/core";
 import { Loading } from "@/components";
 
@@ -31,7 +31,7 @@ type CustomLinkProps = ComponentPropsWithoutRef<"a"> & { href: string };
 interface PreElementProps extends ComponentPropsWithoutRef<"pre"> {
   children?: ReactElement<{
     className?: string;
-    children?: string
+    children?: string;
   }>;
 }
 
@@ -88,7 +88,6 @@ function createImage(imageRatios: Record<string, string> = {}) {
           radius="xl"
           border="neutral-medium"
           marginBottom="4"
-          priority
           enlarge
           {...props}
         />
@@ -107,7 +106,7 @@ function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   // biome-ignore lint/correctness/noComponentHookFactories: Called once per heading level at module scope, so each component is created only once.
   const CustomHeading = ({ children }: Omit<React.ComponentProps<typeof Heading>, "as" | "id">) => {
     const slug = slugify(children as string);
-    
+
     return (
       <Heading
         as={as}
@@ -140,7 +139,7 @@ function createParagraph({ children }: TextProps) {
 }
 
 function createInlineCode({ children }: { children: ReactNode }) {
-  return <InlineCode>{children}</InlineCode>
+  return <InlineCode>{children}</InlineCode>;
 }
 
 function createCodeBlock(props: PreElementProps) {
@@ -243,7 +242,7 @@ export function MDX({ imageRatios, ...props }: MDXProps) {
       components={{
         ...components,
         img: createImage(imageRatios),
-        ...(props.components || {})
+        ...(props.components || {}),
       }}
     />
   );

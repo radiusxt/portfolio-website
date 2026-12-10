@@ -8,13 +8,13 @@ import {
   ProgressBar,
   Row,
   Skeleton,
-  TiltFx
+  TiltFx,
 } from "@once-ui-system/core";
 import { ContributionGraph, Loading } from "@/components";
 import { getLastCommit, getOgData } from "@/lib";
 
 export type Entry = {
-  type: ""
+  type: "";
   title: string;
   message: string;
   progress: number;
@@ -136,7 +136,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
                 gap="4"
                 s={{
                   direction: "column",
-                  style: { width: "60vw" }
+                  style: { width: "60vw" },
                 }}
               >
                 <Media

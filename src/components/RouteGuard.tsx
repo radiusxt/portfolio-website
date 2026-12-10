@@ -48,4 +48,4 @@ export function RouteGuard({ children }: { children: ReactNode }): ReactElement 
   }
 
   return <>{children}</>;
-};
+}

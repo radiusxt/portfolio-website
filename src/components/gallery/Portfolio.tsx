@@ -6,7 +6,7 @@ import {
   OgCard,
   Media,
   Skeleton,
-  TiltFx
+  TiltFx,
 } from "@once-ui-system/core";
 import { Loading, Reveal } from "@/components";
 import { getOgData } from "@/lib";
@@ -17,8 +17,8 @@ export async function Portfolio() {
   const cards = await Promise.all(
     gallery.galleries.map(async (item) => ({
       ...item,
-      og: await getOgData(item.link)
-    }))
+      og: await getOgData(item.link),
+    })),
   );
 
   const sport = cards.filter((card) => card.type === "sport");

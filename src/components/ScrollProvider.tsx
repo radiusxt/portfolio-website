@@ -14,7 +14,6 @@ let native: boolean | undefined;
 function OverScroll({ deltaY, event }: OverScrollProps) {
   if (event.type === "touchstart") {
     native = undefined;
-
   } else if (event.type === "touchmove" && native === undefined && deltaY !== 0) {
     const atTop = window.scrollY <= 0;
     const atBottom =
@@ -35,7 +34,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     const isMobile =
       /iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    
+
     setSyncTouch(isMobile);
   }, []);
 
