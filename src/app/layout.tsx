@@ -38,7 +38,7 @@ export default async function RootLayout({children}: Readonly<{children: React.R
         <Script
           id="theme-init"
           strategy="beforeInteractive"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Inline script built from static config
           dangerouslySetInnerHTML={{
             __html: `
               (function() {

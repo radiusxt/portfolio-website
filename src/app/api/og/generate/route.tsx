@@ -63,6 +63,7 @@ export async function GET(request: Request) {
             gap: "5rem",
           }}
         >
+          {/* biome-ignore lint/performance/noImgElement: ImageResponse renders with Satori, can't use next/image. */}
           <img
             src={baseURL + person.image}
             alt=""

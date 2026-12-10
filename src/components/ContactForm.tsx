@@ -78,7 +78,7 @@ export function ContactForm() {
         });
       }
 
-    } catch (error) {
+    } catch {
       addToast({
         variant: "danger",
         message: "Something went wrong. Please try again.",

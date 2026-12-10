@@ -1,4 +1,4 @@
-import { AutoScroll, Column, Fade, Heading, Icon, Row, Text } from "@once-ui-system/core";
+import { AutoScroll, Column, Fade, Heading, Icon, Row } from "@once-ui-system/core";
 import { Reveal } from "@/components";
 import { about } from "@/resources";
 

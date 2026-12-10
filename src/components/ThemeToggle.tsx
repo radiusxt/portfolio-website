@@ -13,7 +13,7 @@ export function ThemeToggle() {
     setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
   }, []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Re-reads data-theme on theme change
   useEffect(() =>
     setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light"), [theme]
   );

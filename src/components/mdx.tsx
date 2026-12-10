@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
-import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
+import { type MDXRemoteProps, MDXRemote } from "next-mdx-remote/rsc";
 import { slugify as transliterate } from "transliteration";
 import {
   Accordion,
@@ -60,6 +60,7 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
 }
 
 function createImage(imageRatios: Record<string, string> = {}) {
+  // biome-ignore lint/correctness/noComponentHookFactories: Only called in server-rendered MDX components
   return function MDXImage({ alt, src, ...props }: MediaProps & { src: string }) {
     if (!src) {
       console.error("Media requires a valid 'src'.");
@@ -99,10 +100,11 @@ function createImage(imageRatios: Record<string, string> = {}) {
 function slugify(str: string): string {
   // Replace & with 'and'
   const strWithAnd = str.replace(/&/g, " and ");
-  return transliterate(strWithAnd, { lowercase: true, separator: "-" }).replace(/\-\-+/g, "-");
+  return transliterate(strWithAnd, { lowercase: true, separator: "-" }).replace(/--+/g, "-");
 }
 
 function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
+  // biome-ignore lint/correctness/noComponentHookFactories: Called once per heading level at module scope, so each component is created only once.
   const CustomHeading = ({ children }: Omit<React.ComponentProps<typeof Heading>, "as" | "id">) => {
     const slug = slugify(children as string);
     

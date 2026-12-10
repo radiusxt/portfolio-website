@@ -31,7 +31,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   }, [router, lenis]);
 
   // Reset fade once the route has changed and new page is mounted
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs on route change so pathname is trigger
   useEffect(() => {
     setExiting(false);
     lenis?.scrollTo(0, { immediate: true });

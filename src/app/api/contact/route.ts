@@ -34,7 +34,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: error }, { status: 400 });
     }
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Hyperdrive Media <hello@hyperdrivemedia.co>',
       to: [process.env.EMAIL_ADDRESS],
       replyTo: email,
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
     }
     
     return NextResponse.json({ message: "Email Successfully Sent" }, { status: 200 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
