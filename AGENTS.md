@@ -46,7 +46,7 @@ There is no test suite. Verify changes with `pnpm lint` and `pnpm build`, and ch
 ```
 src/
   app/                    Next.js App Router
-    layout.tsx            Root layout: theme init script, Providers, Header/Footer, RouteGuard
+    layout.tsx            Root layout: theme init script, Providers, Header/Footer, Preloader
     page.tsx, about/, gallery/, work/
     work/[slug]/page.tsx  Case-study page (statically generated from MDX)
     work/projects/*.mdx   Case-study content, one file per project (slug = filename)
@@ -61,7 +61,7 @@ src/
     once-ui.config.ts     baseURL, enabled routes, fonts, theme/style, schema
     icons.ts              Icon library passed to Once UI's IconProvider
   types/                  Config and content types
-  utils/                  getPosts() (MDX loader, server-only), formatDate
+  utils/                  getPosts() (MDX loader, server-only)
   lib/github.ts           GitHub contributions + latest-commit fetchers (ISR-cached)
   lib/og.ts               Server-side Open Graph fetcher for gallery link cards (ISR-cached)
 public/images/            brand/, projects/<project>/, gallery/
