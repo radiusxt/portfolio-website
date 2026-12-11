@@ -111,8 +111,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           marginTop="0"
         >
           <Background />
-          {/* Page Content */}
           <Preloader pages={pages}>
+            {/* Page Content */}
             <Header />
             <Flex zIndex={0} flex={1} fill horizontal="center">
               <Transition>

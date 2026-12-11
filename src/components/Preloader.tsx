@@ -77,11 +77,9 @@ export function Preloader({ children, pages }: PreloaderProps): ReactNode {
     return (
       <Flex
         fillWidth
-        flex={1}
+        center
         zIndex={0}
-        horizontal="center"
-        vertical="center"
-        paddingX="24"
+        flex={1}
         style={{
           opacity: progress < 100 ? 1 : 0,
           transition: `opacity 300ms ease-out`,
@@ -90,12 +88,11 @@ export function Preloader({ children, pages }: PreloaderProps): ReactNode {
         <Flex
           fillWidth
           overflow="hidden"
-          maxWidth="40vw"
+          role="progressbar"
+          maxWidth="45vw"
           height="4"
           background="neutral-medium"
-          border="neutral-alpha-weak"
           radius="full"
-          role="progressbar"
           aria-label="Loading"
           aria-valuemin={0}
           aria-valuemax={100}
