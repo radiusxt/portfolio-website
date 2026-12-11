@@ -39,6 +39,7 @@ export default function Home() {
         top="18vh"
         horizontal="center"
         align="center"
+        s={{ style: { top: "12vh" }}}
       >
         <Headline />
         <RevealFx
