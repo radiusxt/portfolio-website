@@ -4,9 +4,10 @@ import classNames from "classnames";
 import "lenis/dist/lenis.css";
 
 import Script from "next/script";
-import { Column, Flex, Meta, Particle, RevealFx } from "@once-ui-system/core";
-import { Footer, Header, Providers, RouteGuard, Starfield, Transition } from "@/components";
-import { baseURL, dataStyle, fonts, home, style } from "@/resources";
+import { Column, Flex, Meta, RevealFx } from "@once-ui-system/core";
+import { Background, Footer, Header, Preloader, Providers, Transition } from "@/components";
+import { baseURL, dataStyle, fonts, home, routes, style } from "@/resources";
+import { getPosts } from "@/utils";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -20,7 +21,9 @@ export async function generateMetadata() {
   });
 }
 
-export default async function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const pages = [...Object.keys(routes), ...getPosts().map((post) => `/work/${post.slug}`)];
+
   return (
     <Flex
       as="html"
@@ -107,43 +110,21 @@ export default async function RootLayout({children}: Readonly<{children: React.R
           background="page"
           marginTop="0"
         >
-          {/* Starfield Animation */}
-          <Flex position="fixed" zIndex={0} pointerEvents="none" style={{ inset: 0 }}>
-            <RevealFx speed="fast">
-              <Starfield />
-            </RevealFx>
-          </Flex>
-          {/* Particle Animation */}
-          <Flex
-            position="fixed"
-            zIndex={0}
-            pointerEvents="none"
-            style={{ inset: 0 }}
-            s={{ hide: true }}
-          >
-            <RevealFx speed="fast">
-              <Particle
-                speed={1.5}
-                density={60}
-                size="1"
-                color="neutral-on-background-strong"
-              />
-            </RevealFx>
-          </Flex>
+          <Background />
           {/* Page Content */}
-          <Header />
-          <Flex zIndex={0} flex={1} fill horizontal="center">
-            <Transition>
-              <RouteGuard>
+          <Preloader pages={pages}>
+            <Header />
+            <Flex zIndex={0} flex={1} fill horizontal="center">
+              <Transition>
                 {children}
-              </RouteGuard>
+              </Transition>
+            </Flex>
+            <Transition>
+              <RevealFx>
+                <Footer />
+              </RevealFx>
             </Transition>
-          </Flex>
-          <Transition>
-            <RevealFx>
-              <Footer />
-            </RevealFx>
-          </Transition>
+          </Preloader>
         </Column>
         <Analytics />
         <SpeedInsights />

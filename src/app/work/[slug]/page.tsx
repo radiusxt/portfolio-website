@@ -16,7 +16,7 @@ import {
 } from "@once-ui-system/core";
 import { Loading, MDX, Reveal, Scroll } from "@/components";
 import { about, baseURL, person, work } from "@/resources";
-import { formatDate, getImageRatios, getPosts } from "@/utils";
+import { getImageRatios, getPosts } from "@/utils";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts();
@@ -103,7 +103,14 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           </Row>
           <Row gap={post.metadata.publishedAt && post.metadata.link ? "64" : "0"}>
             <Heading as="h2" variant="heading-default-m" onBackground="neutral-weak">
-              {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+              {post.metadata.publishedAt &&
+                // US dates are displayed in "Month DD, YYYY"
+                new Date(post.metadata.publishedAt).toLocaleString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              }
             </Heading>
             <Heading as="h3" variant="heading-default-m" onBackground="neutral-weak">
               {post.metadata.link &&
