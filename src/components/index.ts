@@ -1,3 +1,4 @@
+export { Background } from "@/components/Background";
 export { ContactForm } from "@/components/ContactForm";
 export { ContributionGraph } from "@/components/ContributionGraph";
 export { Dashboard } from "@/components/Dashboard";
@@ -7,10 +8,10 @@ export { Headline } from "@/components/Headline";
 export { Loading } from "@/components/Loading";
 export { MDX } from "@/components/mdx";
 export { NavigationProvider, useNavigation } from "@/components/Navigation";
+export { Preloader } from "@/components/Preloader";
 export { ProjectCard } from "@/components/ProjectCard";
 export { Providers } from "@/components/Providers";
 export { Reveal } from "@/components/Reveal";
-export { RouteGuard } from "@/components/RouteGuard";
 export { Scroll } from "@/components/Scroll";
 export { ScrollProvider } from "@/components/ScrollProvider";
 export { SpotlightBorder } from "@/components/SpotlightBorder";

@@ -7,7 +7,9 @@ import { Starfield } from "@/components";
 /* Site background fades in after Preloader.tsx finishes */
 export function Background() {
   const [visible, setVisible] = useState(false);
-  useEffect(() => { setVisible(true); }, []);
+  useEffect(() => {
+    setVisible(true);
+  }, []);
 
   const fade = {
     opacity: visible ? 1 : 0,
