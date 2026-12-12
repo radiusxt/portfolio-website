@@ -1,7 +1,8 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import type { MouseEvent, ReactNode } from "react";
+import { useLenis } from "lenis/react";
 import { Flex } from "@once-ui-system/core";
 import { useNavigation } from "@/components";
 
@@ -15,6 +16,7 @@ interface ScrollProps {
 /* Scroll to top of page or target location */
 export function Scroll({ children, target, href, label }: ScrollProps) {
   const pathname = usePathname();
+  const lenis = useLenis();
   const { navigate } = useNavigation();
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -29,12 +31,7 @@ export function Scroll({ children, target, href, label }: ScrollProps) {
 
     if (samePage && target) {
       e.preventDefault();
-      const element = document.getElementById(target);
-
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
+      lenis?.scrollTo(`#${target}`);
       return;
     }
 
@@ -48,8 +45,8 @@ export function Scroll({ children, target, href, label }: ScrollProps) {
       navigate(href);
       return;
     }
-    
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    lenis?.scrollTo(0);
   };
 
   return (

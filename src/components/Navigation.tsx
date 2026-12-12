@@ -1,14 +1,14 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import {
-  createContext,
   type ReactNode,
+  createContext,
   useCallback,
   useContext,
   useEffect,
   useState
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 
 interface NavigationContextValue {
@@ -25,17 +25,34 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const lenis = useLenis();
 
   const navigate = useCallback((href: string) => {
+    // Halt glide, without stop() clipping the page's overflow
+    lenis?.reset();
     setExiting(true);
-    lenis?.stop();
-    setTimeout(() => router.push(href), 200);
+
+    // Swallow wheel events until they pause, so inertia can't follow on transition
+    const release = () => window.removeEventListener("wheel", swallow, { capture: true });
+    let timer = setTimeout(release, 150);
+
+    const swallow = (event: WheelEvent) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      clearTimeout(timer);
+      timer = setTimeout(release, 150);
+    };
+
+    window.addEventListener("wheel", swallow, { capture: true, passive: false });
+
+    setTimeout(() => {
+      lenis?.scrollTo(0, { immediate: true });
+      router.push(href);
+    }, 200);
   }, [router, lenis]);
 
-  // Reset fade once the route has changed and new page is mounted
+  // Reset fade and scroll once the route changes and new page mounts
   // biome-ignore lint/correctness/useExhaustiveDependencies: Runs on route change so pathname is trigger
   useEffect(() => {
     setExiting(false);
     lenis?.scrollTo(0, { immediate: true });
-    lenis?.start();
   }, [pathname]);
 
   return (

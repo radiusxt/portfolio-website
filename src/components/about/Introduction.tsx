@@ -78,14 +78,14 @@ export function Introduction() {
             {about.intro}
           </Heading>
           {social.length > 0 &&
-            <Row data-border="rounded" gap="24">
+            <Row data-border="rounded" gap="16" s={{ horizontal: "center" }}>
               {social.map((item) =>
                 <Button
                   key={item.name}
                   href={item.link}
                   prefixIcon={item.icon}
                   label={item.name}
-                  size="xl"
+                  size="l"
                   weight="default"
                   variant="tertiary"
                 />
