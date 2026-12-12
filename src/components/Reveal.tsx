@@ -3,8 +3,13 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Flex, RevealFx } from "@once-ui-system/core";
 
+interface RevealProps {
+  children: ReactNode;
+  direction?: "row" | "column"
+}
+
 /* Scroll-triggered RevealFx */
-export function Reveal({ children }: { children: ReactNode}) {
+export function Reveal({ children, direction }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [triggered, setTriggered] = useState(false);
 
@@ -28,6 +33,7 @@ export function Reveal({ children }: { children: ReactNode}) {
       <RevealFx
         translateY="16"
         horizontal="center"
+        direction={direction}
         trigger={triggered}
         // Delayed indefinitely until triggered
         delay={99999}
