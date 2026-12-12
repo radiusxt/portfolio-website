@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script
           id="theme-init"
           strategy="beforeInteractive"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: Inline script built from static config
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Script built from static config
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -65,6 +65,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   
                   // Apply default values
                   root.setAttribute('data-scroll-behavior', 'smooth');
+                  history.scrollRestoration = 'manual';
                   Object.entries(config).forEach(([key, value]) => {
                     root.setAttribute('data-' + key, value);
                   });

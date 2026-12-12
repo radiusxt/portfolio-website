@@ -12,7 +12,7 @@ export function Experience() {
             <Row center>
               <Row 
                 flex="2" 
-                s={{ direction: "column", style: { padding: "0.5rem", gap: "0.5rem" }}}
+                s={{ direction: "column", style: { padding: "1rem", gap: "0.5rem" }}}
               >
                 <Row flex="1" vertical="center">
                   <Heading as="h2" variant="heading-default-xl">
@@ -26,8 +26,8 @@ export function Experience() {
                 </Row>
               </Row>
               <Row 
-                flex="1" 
-                s={{ direction: "column", style: { padding: "0.5rem", gap: "0.5rem" }}}
+                flex="1"
+                s={{ direction: "column", style: { padding: "1rem", gap: "0.5rem" }}}
               >
                 <Row center flex="1" s={{ horizontal: "end" }}>
                   <Heading as="h2"variant="heading-default-s" onBackground="accent-weak">

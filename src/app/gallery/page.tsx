@@ -44,7 +44,7 @@ export default function Gallery() {
         </RevealFx>
         <Highlights />
       </Column>
-      <Column fillWidth center maxWidth="70vw" bottom="160">
+      <Column fillWidth center maxWidth="70vw" bottom="80">
         <Testimonials />
       </Column>
       <Column fill center maxWidth="80vw" minHeight="100vh" bottom="12">
