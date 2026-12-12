@@ -43,8 +43,8 @@ export function Experience() {
             </Row>
           <Line
             height="1"
+            solid="brand-strong"
             radius="l"
-            style={{ background: "var(--neutral-on-background-strong)" }}
             s={{ hide: true }}
           />
           </Column>
