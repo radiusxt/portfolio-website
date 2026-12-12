@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, startTransition, useEffect, useState } from "react";
 import { Flex } from "@once-ui-system/core";
 import { routes } from "@/resources";
 import NotFound from "@/app/not-found";
@@ -53,7 +53,7 @@ export function Preloader({ children, pages }: PreloaderProps): ReactNode {
       if (t < 1) {
         frame = requestAnimationFrame(tick);
       } else {
-        fade = setTimeout(() => setLoaded(true), 300);
+        fade = setTimeout(() => startTransition(() => setLoaded(true)), 300);
       }
     };
 
