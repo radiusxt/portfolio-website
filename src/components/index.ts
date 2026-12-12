@@ -17,4 +17,4 @@ export { ScrollProvider } from "@/components/ScrollProvider";
 export { SpotlightBorder } from "@/components/SpotlightBorder";
 export { Starfield } from "@/components/Starfield";
 export { ThemeToggle } from "@/components/ThemeToggle";
-export { Transition } from "@/components/Transition"
+export { Transition } from "@/components/Transition";

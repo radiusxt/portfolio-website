@@ -52,7 +52,7 @@ export function Loading({ fallback, children }: LoadingProps) {
           gridArea: "1 / 1",
           opacity: loaded ? 1 : 0,
           pointerEvents: loaded ? "auto" : "none",
-          transition: "opacity 0.4s ease-in-out"
+          transition: "opacity 0.4s ease-in-out",
         }}
       >
         {children}

@@ -5,7 +5,7 @@ import { Flex, RevealFx } from "@once-ui-system/core";
 
 interface RevealProps {
   children: ReactNode;
-  direction?: "row" | "column"
+  direction?: "row" | "column";
 }
 
 /* Scroll-triggered RevealFx */

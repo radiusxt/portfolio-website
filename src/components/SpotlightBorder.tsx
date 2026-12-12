@@ -30,7 +30,7 @@ export function SpotlightBorder({
 
     const handler = (e: MediaQueryListEvent) => setMobile(e.matches);
     mq.addEventListener("change", handler);
-    
+
     return () => mq.removeEventListener("change", handler);
   }, []);
 
@@ -42,14 +42,14 @@ export function SpotlightBorder({
       if (!wrapper || !glow) {
         return;
       }
-      
+
       // Find element's centre (cx, cy). atan2 gives angle from centre to cursor in radians.
       // Multiply by 180/π to get degrees, then +90 rotates for CSS so 0° = top going clockwise.
       const rect = wrapper.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const peakDeg = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI) + 90;
-      
+
       // dists measure how far cursor is from each edge.
       // Taking minimum gives signed distance to the nearest edge:
       // negative/zero/positive means cursor is outside/on/inside element.
@@ -90,7 +90,7 @@ export function SpotlightBorder({
       const baseColor = secondary
         ? `color-mix(in srgb, var(--${primary}), var(--${secondary}) ${secondaryPercent}%)`
         : `var(--${primary})`;
-      
+
       // peakColor layers the proximity-based opacity fade on top of the diagonal color blend where
       // baseColor gives the hue at this cursor position, then this mix fades it to transparent.
       const peakColor = `color-mix(in srgb, ${baseColor} ${opacityPercent}%, transparent)`;
@@ -146,4 +146,4 @@ export function SpotlightBorder({
       </Flex>
     </Flex>
   );
-};
+}

@@ -21,11 +21,11 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const observer = new ResizeObserver(() => ScrollTrigger.refresh());
- 
+
     if (!wrapper || projects.length === 0) {
       return;
     }
- 
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
@@ -48,18 +48,18 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
           trigger: wrapper,
           start: "top 104px",
           end: "bottom bottom+=104",
-          scrub: true,
+          scrub: ScrollTrigger.isTouch === 1 ? 0.6 : true,
           invalidateOnRefresh: true,
         },
       });
- 
+
       cards.forEach((card, i) => {
         const start = i * step;
- 
+
         if (start >= 1) {
           return;
         }
-        
+
         // Card i begins shrinking at i * step and finishes at the end,
         // so earlier cards shrink further as more cards stack on top
         const targetScale = Math.max(0.5, 1 - (cards.length - i - 1) * 0.1);
@@ -71,18 +71,18 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
       });
 
       tl.fromTo(first, { y: centerY }, { y: 0, duration: step }, 0);
-      
+
       // When a card fades out, push the stack upwards on the viewport so it maintains its position
       if (cards.length > visible) {
         const slots = gsap.utils.toArray<HTMLElement>("[data-stack-slot]");
         const pushStart = (visible - 1) * step;
-        
+
         tl.to(slots, { y: -(cards.length - visible) * 72, duration: 1 - pushStart }, pushStart);
       }
 
       observer.observe(first);
     }, wrapper);
- 
+
     return () => {
       observer.disconnect();
       ctx.revert();

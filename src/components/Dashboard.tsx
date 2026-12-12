@@ -154,7 +154,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
               radius="xl"
               s={{
                 direction: "column",
-                style: { width: "60vw", textAlign: "center" }
+                style: { width: "60vw", textAlign: "center" },
               }}
             />
           </TiltFx>

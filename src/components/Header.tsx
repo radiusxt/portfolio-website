@@ -12,26 +12,26 @@ export function Header() {
     path: keyof RoutesConfig;
     target: string;
     icon: string;
-    label: string
+    label: string;
   }[] = [
     {
       path: "/about",
       target: about.title,
       icon: "person",
-      label: about.label
+      label: about.label,
     },
     {
       path: "/work",
       target: work.title,
       icon: "code",
-      label: work.label
+      label: work.label,
     },
     {
       path: "/gallery",
       target: gallery.title,
       icon: "gallery",
-      label: gallery.label
-    }
+      label: gallery.label,
+    },
   ];
 
   return (
@@ -86,4 +86,4 @@ export function Header() {
       </Row>
     </Row>
   );
-};
+}

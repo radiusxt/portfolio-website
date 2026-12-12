@@ -9,23 +9,23 @@ import {
   Input,
   ShineFx,
   Textarea,
-  useToast
+  useToast,
 } from "@once-ui-system/core";
 import { Reveal } from "@/components";
 
 /* Contact form for users to get in touch via email */
 export function ContactForm() {
-  const [formData, setFormData] = useState({name: "", email: "", message: ""});
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const { addToast } = useToast();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleClear = (field: 'name' | 'email' | 'message') => {
-    setFormData(prev => ({ ...prev, [field]: "" }));
+  const handleClear = (field: "name" | "email" | "message") => {
+    setFormData((prev) => ({ ...prev, [field]: "" }));
   };
 
   const handleEmail = () => {
@@ -36,7 +36,7 @@ export function ContactForm() {
     if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
       return "Please enter a valid email address";
     }
-  }
+  };
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -70,20 +70,17 @@ export function ContactForm() {
         });
 
         setFormData({ name: "", email: "", message: "" });
-
       } else {
         addToast({
           variant: "danger",
           message: "Something went wrong. Please try again.",
         });
       }
-
     } catch {
       addToast({
         variant: "danger",
         message: "Something went wrong. Please try again.",
       });
-
     } finally {
       setStatus("idle");
     }
@@ -97,7 +94,8 @@ export function ContactForm() {
             Get in Touch
           </Heading>
           <Heading as="p" variant="heading-default-s" align="center" paddingBottom="16">
-            Let's work together. Send a message below for work opportunities or partnership inquiries.
+            Let's work together. Send a message below for
+            work opportunities or partnership inquiries.
           </Heading>
         </Column>
       </Reveal>
@@ -181,4 +179,4 @@ export function ContactForm() {
       </form>
     </Column>
   );
-};
+}

@@ -30,7 +30,7 @@ export function Experience() {
                 s={{ direction: "column", style: { padding: "1rem", gap: "0.5rem" }}}
               >
                 <Row center flex="1" s={{ horizontal: "end" }}>
-                  <Heading as="h2"variant="heading-default-s" onBackground="accent-weak">
+                  <Heading as="h2" variant="heading-default-s" onBackground="accent-weak">
                     {experience.location || ""}
                   </Heading>
                 </Row>
@@ -41,7 +41,7 @@ export function Experience() {
                 </Row>
               </Row>
             </Row>
-          <Flex height="1" solid="brand-strong" radius="l" s={{ hide: true }} />
+            <Flex height="1" solid="brand-strong" radius="l" s={{ hide: true }} />
           </Column>
         </Reveal>
       )}

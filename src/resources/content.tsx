@@ -333,16 +333,6 @@ export const gallery: Gallery = {
       organisation: "Brisbane Cantonese Christian Church",
       testimonial: "Nathaniel beautifully captured the joy and happiness of our congregation, while preserving the solemn, dignified atmosphere of this special occasion. His photographs have given our church precious memories we will treasure for years to come. We express our sincere appreciation to Nathaniel for using his photography talents to preserve these meaningful moments for us.",
     },
-    {
-      person: "test",
-      organisation: "Brisbane Cantonese Christian Church",
-      testimonial: "Nathaniel beautifully captured the joy and happiness of our congregation, while preserving the solemn, dignified atmosphere of this special occasion.",
-    },
-    {
-      person: "test2",
-      organisation: "Home",
-      testimonial: "",
-    },
   ],
   galleries: [
     // Sport

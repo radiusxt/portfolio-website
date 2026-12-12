@@ -24,14 +24,7 @@ export function Testimonials() {
               {gallery.subkicker}
             </Heading>
           </Column>
-          <Mask
-            fitWidth
-            center
-            x={50}
-            y={50}
-            radius={40}
-            s={{ hide: true }}
-          >
+          <Mask fitWidth center x={50} y={50} radius={40} s={{ hide: true }}>
             <Flex width="1" height="75vh" solid="brand-strong" radius="full" />
           </Mask>
         </Reveal>
