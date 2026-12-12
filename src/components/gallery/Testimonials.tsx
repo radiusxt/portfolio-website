@@ -1,73 +1,77 @@
-import { AutoScroll, Card, Column, Fade, Heading } from "@once-ui-system/core";
+import { Column, Flex, Heading, Mask, Row } from "@once-ui-system/core";
 import { Reveal } from "@/components";
 import { gallery } from "@/resources";
 
-/* Testimonials section */
+/* Client Testimonials */
 export function Testimonials() {
   return (
-    <Column fill center s={{ style: { minWidth: "100vw" }}}>
+    <Row fillWidth gap="40" s={{ direction: "column", style: { textAlign: "center" }}}>
+      {/* Section Header */}
+      <Row position="sticky" fillWidth height="100vh">
+        <Reveal>
+          <Column
+            fillWidth
+            top="30vh"
+            gap="32"
+            s={{ style: { textAlign: "center" }}}
+          >
+            <Heading as="h1" variant="display-default-m">
+              {gallery.subtitle}
+            </Heading>
+            <Heading as="h2" variant="heading-default-m">
+              {gallery.subkicker}
+            </Heading>
+          </Column>
+          <Mask
+            fitWidth
+            center
+            x={50}
+            y={50}
+            radius={40}
+            s={{ hide: true }}
+          >
+            <Flex width="1" height="75vh" solid="brand-strong" radius="full" />
+          </Mask>
+        </Reveal>
+      </Row>
+      {/* Testimonials */}
       <Reveal>
-        <Fade
-          position="absolute"
-          zIndex={1}
-          fillHeight
-          top="0"
-          left="0"
-          to="right"
-          width="80"
-        />
-        <AutoScroll speed="slow" hover="slow">
-          {gallery.testimonials.map((testimonial) =>
-            <Card
-              key={`${testimonial.person}`}
-              fill
-              direction="column"
-              width="25vw"
-              background="neutral-medium"
-              border="neutral-medium"
-              radius="xl"
-              paddingX="16"
-              paddingY="12"
-              marginX="16"
-              s={{ style: { width: "70vw" }}}
-            >
-              <Heading
-                as="p"
-                variant="body-default-m"
-                onBackground="neutral-strong"
-                wrap="pretty"
-                paddingBottom="12"
+        <Column>
+          {gallery.testimonials.map((testimonial, i) =>
+            <Column key={testimonial.person} position="sticky" height="100vh">
+              <Column
+                fillWidth
+                center
+                minHeight="30vh"
+                top={`calc(25vh + ${i * 2}vh)`}
+                background="neutral-weak"
+                border="neutral-alpha-medium"
+                radius="xl"
+                padding="32"
+                gap="12"
+                s={{ style: { minHeight: "45vh" }}}
               >
-                {testimonial.testimonial}
-              </Heading>
-              <Heading
-                as="h2"
-                variant="body-default-l"
-                onBackground="accent-weak"
-              >
-                {testimonial.person}
-              </Heading>
-              <Heading
-                as="h2"
-                variant="body-default-s"
-                onBackground="neutral-weak"
-              >
-                {testimonial.organisation}
-              </Heading>
-            </Card>
+                <Heading
+                  as="p"
+                  variant="body-default-l"
+                  onBackground="neutral-strong"
+                  wrap="pretty"
+                  paddingBottom="12"
+                  style={{ lineHeight: "1.4" }}
+                >
+                  {testimonial.testimonial}
+                </Heading>
+                <Heading as="h2" variant="heading-default-l" onBackground="accent-weak">
+                  {testimonial.person}
+                </Heading>
+                <Heading as="h3" variant="body-default-m" onBackground="accent-medium">
+                  {testimonial.organisation}
+                </Heading>
+              </Column>
+            </Column>
           )}
-        </AutoScroll>
-        <Fade
-          position="absolute"
-          zIndex={1}
-          fillHeight
-          top="0"
-          right="0"
-          to="left"
-          width="80"
-          s={{ style: { marginRight: "-4px" }}}
-        />
+        </Column>
       </Reveal>
-    </Column>
+    </Row>
   );
 }

@@ -33,7 +33,7 @@ export function ProjectCard({ title, description, image, team, tags }: ProjectCa
           direction="column"
           horizontal="center"
           fillWidth
-          border="neutral-medium"
+          border="neutral-alpha-medium"
           radius="xl-8"
           paddingBottom="24"
           gap="12"

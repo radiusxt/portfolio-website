@@ -5,7 +5,7 @@ import { baseURL, gallery, person } from "@/resources";
 
 export async function generateMetadata() {
   return Meta.generate({
-    title: gallery.title,
+    title: gallery.label,
     description: gallery.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(gallery.title)}`,
@@ -26,7 +26,7 @@ export default function Gallery() {
         image={`/api/og/generate?title=${encodeURIComponent(gallery.title)}`}
         author={{ name: person.name, url: `${baseURL}${gallery.path}`, image: `${baseURL}${person.image}` }}
       />
-      <Column fill maxWidth="80vw" minHeight="100vh" horizontal="center" marginBottom="128">
+      <Column fill center maxWidth="80vw" minHeight="100vh" marginBottom="128">
         <RevealFx translateY="16" fillWidth horizontal="center">
           <Column center align="center" marginBottom="64" gap="56">
             <Heading
@@ -44,20 +44,10 @@ export default function Gallery() {
         </RevealFx>
         <Highlights />
       </Column>
-      <Column fill maxWidth="60vw" minHeight="100vh" horizontal="center">
-        <Reveal>
-          <Column center align="center" gap="56">
-            <Heading as="h1" variant="display-default-m">
-              {gallery.subtitle}
-            </Heading>
-            <Heading as="h2" variant="heading-default-m" style={{ lineHeight: "1.5" }}>
-              {gallery.subkicker}
-            </Heading>
-          </Column>
-        </Reveal>
+      <Column fillWidth center maxWidth="70vw" bottom="160">
         <Testimonials />
       </Column>
-      <Column fill maxWidth="80vw" minHeight="100vh" bottom="12" horizontal="center">
+      <Column fill center maxWidth="80vw" minHeight="100vh" bottom="12">
         <Reveal>
           <Row dark bottom="24" marginY="32">
             <Logo wordmark="/trademarks/logo-light.png" style={{ transform: "scale(3)" }} />

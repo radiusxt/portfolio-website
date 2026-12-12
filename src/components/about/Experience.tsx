@@ -1,4 +1,4 @@
-import { Column, Heading, Line, Row } from "@once-ui-system/core";
+import { Column, Flex, Heading, Row } from "@once-ui-system/core";
 import { Reveal } from "@/components";
 import { about } from "@/resources";
 
@@ -41,12 +41,7 @@ export function Experience() {
                 </Row>
               </Row>
             </Row>
-          <Line
-            height="1"
-            solid="brand-strong"
-            radius="l"
-            s={{ hide: true }}
-          />
+          <Flex height="1" solid="brand-strong" radius="l" s={{ hide: true }} />
           </Column>
         </Reveal>
       )}

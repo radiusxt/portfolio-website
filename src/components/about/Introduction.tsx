@@ -57,7 +57,7 @@ export function Introduction() {
       style={{ letterSpacing: "0px", scrollMarginTop: "16rem" }}
       s={{
         direction: "column-reverse",
-        style: { width: "100vw", textAlign: "center", paddingBlock: "16rem" }
+        style: { width: "95vw", textAlign: "center", paddingBlock: "16rem" }
       }}
     >
       {/* Intro Text & Links */}
