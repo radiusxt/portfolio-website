@@ -6,23 +6,26 @@ It requires Node v24.x and uses Biome for linting and type checking.
 ## Quick Start
 
 ### 1. Clone Repository
+
 ```
 git clone https://github.com/radiusxt/portfolio-website
 ```
 
 ### 2. Install Dependencies
+
 ```
 pnpm install
 ```
 
 ### 3. Run Development Server
+
 ```
 pnpm dev
 ```
 
 ## Environment Variables
 
-Set up an ```.env``` file with your dedicated email address and GitHub/Resend/Emailable API keys.
+Set up an `.env` file with your dedicated email address and GitHub/Resend/Emailable API keys.
 Without this, you lose email functionality and GitHub profile information.
 
 ## Tech Stack

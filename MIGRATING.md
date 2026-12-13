@@ -1,14 +1,14 @@
 # Migrating Once UI Core
 
-Guidance for AI agents migrating *portfolio-website* to newer versions of
-`@once-ui-system/core` using `pnpm`. 
+Guidance for AI agents migrating _portfolio-website_ to newer versions of
+`@once-ui-system/core`·using·`pnpm`.
 
 One section per major. Each is written to be worked top to bottom: the steps are
 in the order that keeps the app buildable between them, and everything not
 listed is unchanged.
 
-The changelog is the record of *what* changed and why
-([CHANGELOG.md](CHANGELOG.md)); this file is the list of what you have to *do*.
+The changelog is the record of _what_ changed and why
+([CHANGELOG.md](CHANGELOG.md)); this file is the list of what you have to _do_.
 
 ---
 
