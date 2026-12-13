@@ -96,19 +96,19 @@ export function Projects({ projects, visible = 2 }: ProjectProps) {
           key={slug}
           data-stack-slot
           style={{
-            height: "100vh",
             justifyContent: "flex-start",
             position: "sticky",
-            top: "10vh",
+            height: "100vh",
+            top: "14vh",
           }}
         >
           <div
             data-stack-card
             style={{
               position: "relative",
+              width: "100%",
               top: index * 72,
               transformOrigin: "top center",
-              width: "100%",
               willChange: "transform",
             }}
           >
