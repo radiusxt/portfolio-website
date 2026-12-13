@@ -90,6 +90,7 @@ export function Preloader({ children, pages }: PreloaderProps): ReactNode {
           overflow="hidden"
           role="progressbar"
           maxWidth="45vw"
+          bottom="4vh"
           height="4"
           background="neutral-medium"
           radius="full"

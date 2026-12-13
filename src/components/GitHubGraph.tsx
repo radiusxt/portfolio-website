@@ -9,7 +9,7 @@ import {
 import { getContributions } from "@/lib";
 import type { Day } from "@/lib/github";
 import { format } from "date-fns";
-import styles from "./ContributionGraph.module.scss";
+import styles from "./GitHubGraph.module.scss";
 
 // From low to high # of contributions
 const levelColors: Colors[] = [
@@ -70,8 +70,8 @@ function getMonthLabels(weeks: Day[][]) {
   return positions;
 }
 
-/* Returns a GitHub Contribution Graph over 12 months */
-export async function ContributionGraph({ username }: { username: string }) {
+/* Returns a GitHub contribution graph over 12 months */
+export async function GitHubGraph({ username }: { username: string }) {
   const contributions = await getContributions(username);
 
   if (!contributions) {

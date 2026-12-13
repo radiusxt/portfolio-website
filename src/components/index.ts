@@ -1,8 +1,8 @@
 export { Background } from "@/components/Background";
 export { ContactForm } from "@/components/ContactForm";
-export { ContributionGraph } from "@/components/ContributionGraph";
 export { Dashboard } from "@/components/Dashboard";
 export { Footer } from "@/components/Footer";
+export { GitHubGraph } from "@/components/GitHubGraph";
 export { Header } from "@/components/Header";
 export { Headline } from "@/components/Headline";
 export { Loading } from "@/components/Loading";

@@ -10,7 +10,7 @@ import {
   Skeleton,
   TiltFx,
 } from "@once-ui-system/core";
-import { ContributionGraph, Loading } from "@/components";
+import { GitHubGraph, Loading } from "@/components";
 import { getLastCommit, getOgData } from "@/lib";
 import type { Entry, GitHubEntry } from "@/types";
 
@@ -107,7 +107,7 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
       </Column>
       <Line background="brand-strong" height="1" radius="l" />
       <Column fillWidth gap="12" style={{ marginBottom: "-0.5rem" }}>
-        <ContributionGraph username={username} />
+        <GitHubGraph username={username} />
       </Column>
       <Line background="brand-strong" height="1" radius="l" />
       {og?.image &&

@@ -57,12 +57,16 @@ export const about: About = {
   greetings: ["Hi,", "你好,"],
   kicker: "👋 I'm Nathaniel",
   intro: `\
-    I'm a full-stack software engineer who spends weekdays building software and weekends trying to freeze 300km/h in a single frame. Half my brain lives in software development while the other half is trackside with a camera, chasing shots most people see as a blur.
-  
+    I'm a full-stack software engineer who spends weekdays building software \
+    and weekends trying to freeze 300km/h in a single frame. \
+    Half my brain lives in software development \
+    while the other half is trackside with a camera, chasing shots most people see as a blur.
+
     Same instinct, different channels.
 
-    I'm drawn to solving hard problems worth the effort and dedication it takes to crack. I create my best work with people who care about the finer detail as much as the bigger picture.
-    
+    I'm drawn to solving hard problems worth the effort and dedication it takes to crack. \
+    I create my best work with people who care about the finer detail as much as the bigger picture.
+
     Working on something interesting? Let's talk.
   `,
   work: {
@@ -331,7 +335,13 @@ export const gallery: Gallery = {
     {
       person: "Pastor Lai",
       organisation: "Brisbane Cantonese Christian Church",
-      testimonial: "Nathaniel beautifully captured the joy and happiness of our congregation, while preserving the solemn, dignified atmosphere of this special occasion. His photographs have given our church precious memories we will treasure for years to come. We express our sincere appreciation to Nathaniel for using his photography talents to preserve these meaningful moments for us.",
+      testimonial: `\
+        Nathaniel beautifully captured the joy and happiness of our congregation, \
+        while preserving the solemn, dignified atmosphere of this special occasion.
+        His photographs have given our church precious memories we will treasure for years to come.
+        We express our sincere appreciation to Nathaniel for using his photography talents \
+        to preserve these meaningful moments for us.
+      `,
     },
   ],
   galleries: [

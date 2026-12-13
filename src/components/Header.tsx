@@ -77,7 +77,7 @@ export function Header() {
                     />
                   </Scroll>
                 </Row>
-              )
+              ),
             )}
             <Line vert maxHeight="32" background="neutral-alpha-strong" />
             <ThemeToggle />
