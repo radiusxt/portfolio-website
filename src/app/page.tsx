@@ -1,12 +1,4 @@
-import {
-  Column,
-  Heading,
-  Meta,
-  RevealFx,
-  Row,
-  Schema,
-  TypeFx
-} from "@once-ui-system/core";
+import { Column, Meta, Schema } from "@once-ui-system/core";
 import { ContactForm, Dashboard, Headline, Reveal, SpotlightBorder } from "@/components";
 import { baseURL, home, gallery, person } from "@/resources";
 
@@ -42,28 +34,6 @@ export default function Home() {
         s={{ style: { top: "12vh" }}}
       >
         <Headline />
-        <RevealFx
-          translateY="16"
-          fillWidth
-          horizontal="center"
-          delay={2.4}
-          style={{ paddingTop: "8vh" }}
-        >
-          <Row center gap="8" s={{ direction: "column" }}>
-            <Heading as="h2" variant="heading-default-xl" style={{ letterSpacing: "0.3px" }}>
-              {home.subline}
-            </Heading>
-            <Heading as="h2">
-              <TypeFx
-                words={home.roles}
-                variant="heading-default-xl"
-                speed={50}
-                hold={5000}
-                style={{ lineHeight: "1.8", letterSpacing: "0.3px" }}
-              />
-            </Heading>
-          </Row>
-        </RevealFx>
       </Column>
       <Reveal>
         <Column horizontal="center" minHeight="100vh">

@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import { Fragment, useEffect, useRef } from "react";
-import { Column, Heading } from "@once-ui-system/core";
+import { Column, Heading, RevealFx, Row, TypeFx } from "@once-ui-system/core";
 import { home } from "@/resources";
 import styles from "./Headline.module.scss";
 
@@ -44,8 +44,13 @@ export function Headline() {
     }
 
     const speed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
-    const rise = { yPercent: 0, duration: 1 * speed, stagger: 0.025 * speed, ease: "power4.out" };
     const lettersOf = (el: Element) => el.querySelectorAll("[data-char]");
+    const rise = {
+      yPercent: 0,
+      duration: 1 * speed,
+      stagger: 0.025 * speed,
+      ease: "power4.out",
+    };
 
     const ctx = gsap.context(() => {
       const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
@@ -76,6 +81,28 @@ export function Headline() {
           <Letters text={phrase} />
         </Heading>
       )}
+      <RevealFx
+        translateY="16"
+        fillWidth
+        horizontal="center"
+        delay={2.4}
+        style={{ paddingTop: "8vh" }}
+      >
+        <Row center gap="8" s={{ direction: "column" }}>
+          <Heading as="h2" variant="heading-default-xl" style={{ letterSpacing: "0.3px" }}>
+            {home.subline}
+          </Heading>
+          <Heading as="h2">
+            <TypeFx
+              words={home.roles}
+              variant="heading-default-xl"
+              speed={50}
+              hold={5000}
+              style={{ lineHeight: "1.8", letterSpacing: "0.3px" }}
+            />
+          </Heading>
+        </Row>
+      </RevealFx>
     </Column>
   );
 }
