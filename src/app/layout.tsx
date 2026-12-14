@@ -54,62 +54,59 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       )}
     >
       <head>
-        <script
-          id="theme-init"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: Script built from static config
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const root = document.documentElement;
-                  const defaultTheme = '${style.theme}';
-                  
-                  // Set defaults from config
-                  const config = ${JSON.stringify(styleAttributes)};
-                  
-                  // Apply default values
-                  root.setAttribute('data-scroll-behavior', 'smooth');
-                  history.scrollRestoration = 'manual';
-                  
-                  Object.entries(config).forEach(([key, value]) => {
-                    root.setAttribute('data-' + key, value);
-                  });
-                  
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches
-                        ? 'dark'
-                        : 'light';
-                    }
-                    return themeValue;
-                  };
-                  
-                  // Apply saved theme
-                  if (!localStorage.getItem('data-theme') && defaultTheme !== 'system') {
-                    localStorage.setItem('data-theme', defaultTheme);
+        <script id="theme-init">
+          {`
+            (function() {
+              try {
+                const root = document.documentElement;
+                const defaultTheme = '${style.theme}';
+                const config = ${JSON.stringify(styleAttributes)};
+                
+                // Apply default values
+                root.setAttribute('data-scroll-behavior', 'smooth');
+                history.scrollRestoration = 'manual';
+                
+                Object.entries(config).forEach(([key, value]) => {
+                  root.setAttribute('data-' + key, value);
+                });
+                
+                // Resolve theme
+                const resolveTheme = (themeValue) => {
+                  if (!themeValue || themeValue === 'system') {
+                    return window.matchMedia('(prefers-color-scheme: dark)').matches
+                      ? 'dark'
+                      : 'light';
                   }
                   
-                  const savedTheme = localStorage.getItem('data-theme');
-                  const resolvedTheme = resolveTheme(savedTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
-                  // Apply any saved style overrides
-                  const styleKeys = Object.keys(config);
-                  styleKeys.forEach(key => {
-                    const value = localStorage.getItem('data-' + key);
-                    if (value) {
-                      root.setAttribute('data-' + key, value);
-                    }
-                  });
-                } catch (e) {
-                  console.error('Failed to initialize theme:', e);
-                  document.documentElement.setAttribute('data-theme', 'dark');
+                  return themeValue;
+                };
+                
+                // Apply saved theme
+                if (!localStorage.getItem('data-theme') && defaultTheme !== 'system') {
+                  localStorage.setItem('data-theme', defaultTheme);
                 }
-              })();
-            `,
-          }}
-        />
+                
+                const savedTheme = localStorage.getItem('data-theme');
+                const resolvedTheme = resolveTheme(savedTheme);
+                root.setAttribute('data-theme', resolvedTheme);
+                
+                // Apply any saved style overrides
+                const styleKeys = Object.keys(config);
+
+                styleKeys.forEach(key => {
+                  const value = localStorage.getItem('data-' + key);
+                  
+                  if (value) {
+                    root.setAttribute('data-' + key, value);
+                  }
+                });
+              } catch (e) {
+                console.error('Failed to initialize theme:', e);
+                document.documentElement.setAttribute('data-theme', 'dark');
+              }
+            })();
+          `}
+        </script>
       </head>
       <Providers>
         <Column
