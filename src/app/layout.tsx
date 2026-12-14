@@ -28,6 +28,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <Flex
       as="html"
       lang="en-AU"
+      data-theme={style.theme}
       fillWidth
       suppressHydrationWarning
       className={classNames(
@@ -47,7 +48,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               (function() {
                 try {
                   const root = document.documentElement;
-                  const defaultTheme = 'system';
+                  const defaultTheme = '${style.theme}';
                   
                   // Set defaults from config
                   const config = ${JSON.stringify({
@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   // Apply default values
                   root.setAttribute('data-scroll-behavior', 'smooth');
                   history.scrollRestoration = 'manual';
+                  
                   Object.entries(config).forEach(([key, value]) => {
                     root.setAttribute('data-' + key, value);
                   });
@@ -81,6 +83,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   };
                   
                   // Apply saved theme
+                  if (!localStorage.getItem('data-theme') && defaultTheme !== 'system') {
+                    localStorage.setItem('data-theme', defaultTheme);
+                  }
+                  
                   const savedTheme = localStorage.getItem('data-theme');
                   const resolvedTheme = resolveTheme(savedTheme);
                   root.setAttribute('data-theme', resolvedTheme);
