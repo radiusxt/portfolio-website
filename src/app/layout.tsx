@@ -3,7 +3,6 @@ import "@once-ui-system/core/css/tokens.css";
 import classNames from "classnames";
 import "lenis/dist/lenis.css";
 
-import Script from "next/script";
 import { Column, Flex, Meta, RevealFx } from "@once-ui-system/core";
 import { Background, Footer, Header, Preloader, Providers, Transition } from "@/components";
 import { baseURL, dataStyle, fonts, home, routes, style } from "@/resources";
@@ -55,9 +54,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       )}
     >
       <head>
-        <Script
+        <script
           id="theme-init"
-          strategy="beforeInteractive"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Script built from static config
           dangerouslySetInnerHTML={{
             __html: `
