@@ -21,6 +21,19 @@ export async function generateMetadata() {
   });
 }
 
+const styleAttributes = {
+  accent: style.accent,
+  brand: style.brand,
+  border: style.border,
+  neutral: style.neutral,
+  scaling: style.scaling,
+  solid: style.solid,
+  surface: style.surface,
+  transition: style.transition,
+  "solid-style": style.solidStyle,
+  "viz-style": dataStyle.variant,
+};
+
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const pages = [...Object.keys(routes), ...getPosts().map((post) => `/work/${post.slug}`)];
 
@@ -37,6 +50,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         fonts.label.variable,
         fonts.code.variable,
       )}
+      {...Object.fromEntries(
+        Object.entries(styleAttributes).map(([key, value]) => [`data-${key}`, value]),
+      )}
     >
       <head>
         <Script
@@ -51,18 +67,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   const defaultTheme = '${style.theme}';
                   
                   // Set defaults from config
-                  const config = ${JSON.stringify({
-                    brand: style.brand,
-                    accent: style.accent,
-                    neutral: style.neutral,
-                    solid: style.solid,
-                    "solid-style": style.solidStyle,
-                    border: style.border,
-                    surface: style.surface,
-                    transition: style.transition,
-                    scaling: style.scaling,
-                    "viz-style": dataStyle.variant,
-                  })};
+                  const config = ${JSON.stringify(styleAttributes)};
                   
                   // Apply default values
                   root.setAttribute('data-scroll-behavior', 'smooth');
