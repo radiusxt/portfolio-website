@@ -86,7 +86,7 @@ public/images/            brand/, projects/<project>/, gallery/
   use the Once UI components registered in `src/components/mdx.tsx`.
 - **Remote images** must be allowed in `next.config.mjs` → `images.remotePatterns`.
 - **Formatting** (Biome): 2-space indent, double quotes, 100-column lines. Run `pnpm biome-write`
-  before committing. `.lintstagedrc.js` runs `biome check --write` on staged files.
+  before committing.
 - **Commits** use a conventional type, then a capitalised past-tense sentence ending in a
   period, e.g. `feat: Added new skills.`, `fix: Fixed nested div inside p.` Types in use:
   `feat`, `fix`, `style`, `refactor`, `perf`, `chore`, `build`, `ally` (accessibility).

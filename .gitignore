@@ -8,10 +8,11 @@
 .yarn/install-state.gz
 
 # Logs
-npm-debug.log*
 pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+
+# Miscellaneous
+.DS_Store
+*.pxd
 
 # Next.js
 /.next/
@@ -20,7 +21,3 @@ yarn-error.log*
 # Typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Miscellaneous
-.DS_Store
-*.pxd
