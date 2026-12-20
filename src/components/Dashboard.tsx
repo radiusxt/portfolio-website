@@ -68,23 +68,31 @@ export async function Dashboard({ username, activity, gallery }: DashboardProps)
             border="neutral-alpha-medium"
             padding="12"
           >
-            <Column flex="2">
+            <Column flex="2" overflow="hidden" style={{ contain: "inline-size" }}>
               <Heading
                 as="h3"
                 variant="body-default-s"
                 onBackground="neutral-strong"
-                style={{ textOverflow: "ellipsis" }}
+                wrap="nowrap"
+                truncate
+                marginRight="24"
               >
                 {item.title}
               </Heading>
             </Column>
-            <Column flex="4" overflow="hidden" s={{ hide: true }}>
+            <Column
+              flex="4"
+              overflow="hidden"
+              style={{ contain: "inline-size" }}
+              s={{ hide: true }}
+            >
               <Heading
                 as="p"
                 variant="body-default-s"
                 onBackground="neutral-medium"
                 wrap="nowrap"
-                style={{ textOverflow: "ellipsis" }}
+                truncate
+                marginRight="24"
               >
                 {item.message ?? ""}
               </Heading>
