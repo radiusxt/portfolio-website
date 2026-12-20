@@ -113,10 +113,11 @@ export async function GitHubGraph({ username }: { username: string }) {
                   <Row
                     center
                     background="neutral-strong"
-                    textVariant="label-default-s"
+                    textVariant="label-default-xs"
                     onBackground="neutral-medium"
                     radius="l"
                     padding="8"
+                    style={{ whiteSpace: "nowrap" }}
                   >
                     {day.count} contribution{day.count !== 1 ? "s" : ""} on {}
                     {format(new Date(day.date), "MMMM do")}.
