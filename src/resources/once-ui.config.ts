@@ -4,18 +4,24 @@ import type {
   DataStyleConfig,
   FontsConfig,
   RoutesConfig,
-  SameAsConfig,
   SchemaConfig,
   StyleConfig,
 } from "@/types";
 
 export const baseURL: string = "https://hyperdrivemedia.co";
 
-export const routes: RoutesConfig = {
-  "/": true,
-  "/about": true,
-  "/work": true,
-  "/gallery": true,
+export const dataStyle: DataStyleConfig = {
+  // flat | gradient | outline
+  variant: "gradient",
+  // categorical | divergent | sequential
+  mode: "categorical",
+  height: 24,
+  axis: { stroke: "var(--neutral-alpha-weak)" },
+  tick: {
+    fill: "var(--neutral-on-background-weak)",
+    fontSize: 11,
+    line: false,
+  },
 };
 
 export const heading = Rubik({
@@ -49,6 +55,21 @@ export const fonts: FontsConfig = {
   code: code,
 };
 
+export const routes: RoutesConfig = {
+  "/": true,
+  "/about": true,
+  "/work": true,
+  "/gallery": true,
+};
+
+export const schema: SchemaConfig = {
+  logo: "",
+  type: "Organization",
+  name: "Hyperdrive Media",
+  description: home.description,
+  email: process.env.EMAIL_ADDRESS ?? "",
+};
+
 export const style: StyleConfig = {
   // dark | light | system
   theme: "dark",
@@ -70,32 +91,4 @@ export const style: StyleConfig = {
   transition: "all",
   // 90 | 95 | 100 | 105 | 110
   scaling: "100",
-};
-
-export const dataStyle: DataStyleConfig = {
-  variant: "gradient", // flat | gradient | outline
-  mode: "categorical", // categorical | divergent | sequential
-  height: 24, // default chart height
-  axis: {
-    stroke: "var(--neutral-alpha-weak)",
-  },
-  tick: {
-    fill: "var(--neutral-on-background-weak)",
-    fontSize: 11,
-    line: false,
-  },
-};
-
-export const schema: SchemaConfig = {
-  logo: "",
-  type: "Organization",
-  name: "Hyperdrive Media",
-  description: home.description,
-  email: process.env.EMAIL_ADDRESS ?? "",
-};
-
-export const sameAs: SameAsConfig = {
-  github: "https://github.com/radiusxt",
-  linkedin: "https://www.linkedin.com/in/nathaniel-chan-/",
-  picflow: "https://hyperdrivemedia.picflow.com/",
 };

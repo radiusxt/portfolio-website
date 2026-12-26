@@ -1,20 +1,3 @@
-export {
-  about,
-  gallery,
-  home,
-  person,
-  social,
-  work,
-} from "./content";
-
-export { iconLibrary } from "./icons";
-
-export {
-  baseURL,
-  dataStyle,
-  fonts,
-  routes,
-  sameAs,
-  schema,
-  style,
-} from "./once-ui.config";
+export { about, gallery, home, person, social, work } from "@/resources/content";
+export { iconLibrary } from "@/resources/icons";
+export { baseURL, dataStyle, fonts, routes, schema, style } from "@/resources/once-ui.config";

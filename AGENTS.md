@@ -34,8 +34,8 @@ charts, `CodeBlock` and `MediaUpload`, so don't remove them.
 pnpm install        # install dependencies (use pnpm only, never npm/yarn)
 pnpm dev            # dev server at http://localhost:3000
 pnpm build          # production build (also the type check)
-pnpm lint           # biome lint .
-pnpm biome-write    # biome format --write .
+pnpm lint           # biome lint src
+pnpm biome-write    # biome format --write src
 ```
 
 There is no test suite. Verify changes with `pnpm lint` and `pnpm build`, and check UI changes in

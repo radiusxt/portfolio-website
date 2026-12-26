@@ -13,14 +13,20 @@ import type {
   TransitionStyle,
 } from "@once-ui-system/core";
 
-/**
- * Route configuration for enabled/disabled routes.
- */
-export type RoutesConfig = Record<`/${string}`, boolean>;
+/* Chart Style Configuration */
+export type DataStyleConfig = {
+  variant: ChartVariant;
+  mode: ChartMode;
+  height: number;
+  axis: { stroke: string };
+  tick: {
+    fill: string;
+    fontSize: number;
+    line: boolean;
+  };
+};
 
-/**
- * Font configuration for each variant.
- */
+/* Font Configuration */
 export type FontsConfig = {
   heading: NextFontWithVariable;
   body: NextFontWithVariable;
@@ -28,9 +34,19 @@ export type FontsConfig = {
   code: NextFontWithVariable;
 };
 
-/**
- * Style customization for main layout.
- */
+/* Route Configuration */
+export type RoutesConfig = Record<`/${string}`, boolean>;
+
+/* Schema Data for SEO and Metadata */
+export type SchemaConfig = {
+  logo: string;
+  type: string;
+  name: string;
+  description: string;
+  email: string;
+};
+
+/* Style Customization */
 export type StyleConfig = {
   theme: Theme;
   neutral: NeutralColor;
@@ -42,41 +58,4 @@ export type StyleConfig = {
   surface: SurfaceStyle;
   transition: TransitionStyle;
   scaling: ScalingSize;
-};
-
-/**
- * Data style configuration for charts.
- */
-export type DataStyleConfig = {
-  variant: ChartVariant;
-  mode: ChartMode;
-  height: number;
-  axis: {
-    stroke: string;
-  };
-  tick: {
-    fill: string;
-    fontSize: number;
-    line: boolean;
-  };
-};
-
-/**
- * Schema data for SEO/meta tags.
- */
-export type SchemaConfig = {
-  logo: string;
-  type: string;
-  name: string;
-  description: string;
-  email: string;
-};
-
-/**
- * Social links for organization.
- */
-export type SameAsConfig = {
-  github: string;
-  linkedin: string;
-  picflow: string;
 };
